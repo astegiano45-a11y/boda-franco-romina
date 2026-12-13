@@ -11,6 +11,13 @@
 <meta property="og:url" content="https://astegiano45-a11y.github.io/boda-franco-romina/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d0b09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="F&R Punta Cana">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -293,6 +300,46 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 .full-plain{padding:64px 24px;width:100%;}
 .full-inner{max-width:480px;margin:0 auto;}
 
+/* ══ AGENDA ══ */
+#agenda{background:linear-gradient(160deg,#0f1c1c,#1a1410);padding:64px 0 56px;}
+#agenda .full-inner{padding:0 24px;}
+.ag-days{display:flex;gap:8px;overflow-x:auto;padding:4px 24px 12px;scrollbar-width:none;max-width:528px;margin:0 auto;}
+.ag-days::-webkit-scrollbar{display:none;}
+.ag-day{flex:0 0 auto;min-width:56px;text-align:center;padding:10px 8px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);cursor:pointer;font-family:'Jost',sans-serif;transition:all .25s;}
+.ag-day b{display:block;font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:#fff;}
+.ag-day small{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;}
+.ag-day.sel{background:var(--teal);border-color:var(--teal);color:#fff;}
+.ag-day.boda{border-color:var(--gold);}
+.ag-day .dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:5px auto 0;}
+.ag-filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px;}
+.ag-f{padding:6px 12px;border-radius:20px;font-size:11px;border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.6);background:transparent;cursor:pointer;font-family:'Jost',sans-serif;}
+.ag-f.sel{background:rgba(212,172,110,0.2);border-color:var(--gold);color:var(--gold);}
+.ag-item{display:flex;gap:14px;padding:14px 16px;margin-bottom:10px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-left:3px solid var(--c,var(--mauve));}
+.ag-time{min-width:52px;font-family:'Playfair Display',serif;font-size:17px;color:var(--gold);line-height:1.2;}
+.ag-time small{display:block;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:1px;color:rgba(255,255,255,0.35);text-transform:uppercase;}
+.ag-body{flex:1;min-width:0;}
+.ag-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--mauve));}
+.ag-title{font-size:15px;color:#fff;font-weight:400;margin:2px 0;}
+.ag-place{font-size:12px;color:rgba(255,255,255,0.5);}
+.ag-note{font-size:11px;color:rgba(255,255,255,0.35);font-style:italic;margin-top:3px;}
+.ag-badge{display:inline-block;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;}
+.ag-badge.now{background:#6ab87e;color:#0d0b09;}
+.ag-badge.next{background:var(--gold);color:#0d0b09;}
+.ag-item.past{opacity:.45;}
+.ag-rsvp{display:flex;gap:6px;margin-top:10px;}
+.ag-rsvp button{flex:1;padding:8px;border-radius:8px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);cursor:pointer;}
+.ag-rsvp button.on.si{background:rgba(106,184,126,0.2);border-color:#6ab87e;color:#6ab87e;}
+.ag-rsvp button.on.no{background:rgba(232,196,192,0.15);border-color:var(--rose);color:var(--rose);}
+.ag-empty{text-align:center;color:rgba(255,255,255,0.4);font-style:italic;font-size:13px;padding:20px 0;}
+.ag-upd{font-size:10px;color:rgba(255,255,255,0.25);text-align:center;margin-top:10px;}
+.install-card{background:linear-gradient(135deg,rgba(74,158,160,0.18),rgba(212,172,110,0.12));border:1px solid rgba(107,188,190,0.35);border-radius:16px;padding:18px;margin:0 0 22px;}
+.install-card h4{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:18px;color:#fff;margin-bottom:6px;}
+.install-card p{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.7;}
+.install-card ol{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.9;margin:8px 0 0 18px;}
+.btn-install{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 18px;border-radius:8px;border:none;background:var(--teal);color:#fff;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;}
+#fab-agenda{position:fixed;left:16px;bottom:20px;z-index:1000;display:none;align-items:center;gap:6px;padding:12px 16px;border-radius:26px;background:var(--teal);color:#fff;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:1px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+#fab-agenda.show{display:inline-flex;}
+
 /* ══ VIDEO DE FONDO EN SECCIONES ══ */
 .sec-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
 .sec-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,9,0.75),rgba(13,11,9,0.55) 45%,rgba(13,11,9,0.85));}
@@ -541,6 +588,31 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <p class="reveal delay-3" style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;font-style:italic;">* Números de vuelo y horarios a confirmar · te los pasamos por WhatsApp</p>
   </div>
 </div>
+
+<!-- ══ AGENDA EN PUNTA CANA ══ -->
+<section id="agenda">
+  <div class="full-inner">
+    <div class="section-icon-wrap reveal-scale"><img src="icon_tortuga.png" alt="" class="section-icon"></div>
+    <span class="ornament reveal">❧ ✦ ❧</span>
+    <span class="section-tag reveal">📲 en el hotel</span>
+    <h2 class="section-title reveal delay-1">Agenda en Punta Cana</h2>
+    <div class="section-line reveal delay-2"></div>
+    <div class="install-card" id="install-card">
+      <h4>Tenela como app en tu celular 📱</h4>
+      <p>Así tenés la agenda del hotel a mano (buffet, actividades para chicos y grandes, cenas, encuentros de la familia) y te llegan los avisos.</p>
+      <div id="install-android" style="display:none;"><button class="btn-install" onclick="instalarApp()">⬇ Instalar la app</button></div>
+      <div id="install-ios" style="display:none;"><ol><li>Abrí esta página en <b>Safari</b></li><li>Tocá el botón <b>Compartir</b> ⬆︎</li><li>Elegí <b>“Agregar a inicio”</b></li></ol></div>
+      <div id="install-other" style="display:none;"><ol><li>Abrí esta página en <b>Chrome</b></li><li>Tocá el menú <b>⋮</b></li><li>Elegí <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b></li></ol></div>
+    </div>
+    <div class="ag-filters" id="ag-filters"></div>
+  </div>
+  <div class="ag-days" id="ag-days"></div>
+  <div class="full-inner">
+    <div id="ag-list"></div>
+    <p class="ag-upd" id="ag-upd"></p>
+  </div>
+</section>
+<a id="fab-agenda" href="#agenda">📅 Agenda</a>
 
 <!-- ══ CRONOGRAMA ══ -->
 <section class="parallax-section reveal">
@@ -897,7 +969,70 @@ const BODA=new Date('2027-05-27T17:00:00-04:00'); // Punta Cana (UTC-4) · hora 
 function tick(){const d=BODA-new Date();if(d<=0)return;document.getElementById('cd-d').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('cd-h').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('cd-m').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('cd-s').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');}
 tick();setInterval(tick,1000);
 
-/* ══ FORMS ══ */
+/* ══ APP INSTALABLE ══ */
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+const ES_APP=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;
+(function(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ES_APP){document.getElementById('install-card').style.display='none';document.getElementById('fab-agenda').classList.add('show');return;}
+  document.getElementById(ios?'install-ios':'install-other').style.display='block';
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;
+    document.getElementById('install-other').style.display='none';document.getElementById('install-android').style.display='block';});
+})();
+function instalarApp(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});}
+
+/* ══ AGENDA ══ */
+const TIPOS={todos:{l:'Todo',c:''},familia:{l:'👨‍👩‍👧 Familia',c:'#6bbcbe'},ninos:{l:'🧒 Niños',c:'#e8c4c0'},adultos:{l:'🍹 Adultos',c:'#d4a0b0'},comida:{l:'🍽️ Comidas',c:'#d4ac6e'},boda:{l:'💍 Boda',c:'#f5e3c0'},viaje:{l:'✈️ Viaje',c:'#b0adb0'}};
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+let AG=[],agDia=null,agTipo='todos',agResp={};
+try{agResp=JSON.parse(localStorage.getItem('ag_resp')||'{}');}catch(e){}
+function pcNow(){return new Date(Date.now()-4*3600000).toISOString().slice(0,16);} // hora de Punta Cana (UTC-4)
+function agRangoDias(){const out=[];let d=new Date('2027-05-21T12:00:00Z');for(let i=0;i<10;i++){out.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+86400000);}return out;}
+function agFin(a){if(!a.hora)return null;if(a.fin)return `${a.dia}T${a.fin}`;const h=Math.min(23,+a.hora.slice(0,2)+1);return `${a.dia}T${String(h).padStart(2,'0')}${a.hora.slice(2)}`;}
+function agRender(){
+  const dias=agRangoDias(),hoy=pcNow().slice(0,10);
+  if(!agDia)agDia=dias.includes(hoy)?hoy:dias[0];
+  const dEl=document.getElementById('ag-days');dEl.innerHTML='';
+  dias.forEach(d=>{const dt=new Date(d+'T12:00:00Z'),b=document.createElement('button');
+    b.className='ag-day'+(d===agDia?' sel':'')+(d==='2027-05-27'?' boda':'');
+    b.innerHTML=`<small>${DIAS[dt.getUTCDay()]}</small><b>${dt.getUTCDate()}</b><small>${d===hoy?'hoy':'may'}</small>`+(AG.some(a=>a.dia===d)?'<span class="dot"></span>':'');
+    b.onclick=()=>{agDia=d;agRender();};dEl.appendChild(b);});
+  const fEl=document.getElementById('ag-filters');fEl.innerHTML='';
+  Object.keys(TIPOS).forEach(k=>{if(k!=='todos'&&!AG.some(a=>a.tipo===k))return;const b=document.createElement('button');b.className='ag-f'+(k===agTipo?' sel':'');b.textContent=TIPOS[k].l;b.onclick=()=>{agTipo=k;agRender();};fEl.appendChild(b);});
+  const ahora=pcNow();
+  const items=AG.filter(a=>a.dia===agDia&&(agTipo==='todos'||a.tipo===agTipo)).sort((x,y)=>(x.hora||'00:00').localeCompare(y.hora||'00:00'));
+  const fut=AG.filter(a=>a.hora&&`${a.dia}T${a.hora}`>ahora).sort((x,y)=>(x.dia+x.hora).localeCompare(y.dia+y.hora));
+  const proximo=fut[0]&&fut[0].id;
+  const L=document.getElementById('ag-list');L.innerHTML='';
+  if(!items.length){L.innerHTML='<p class="ag-empty">Todavía no hay actividades cargadas para este día.<br>Las vamos sumando cuando tengamos la agenda del hotel 🌴</p>';return;}
+  items.forEach(a=>{
+    const t=TIPOS[a.tipo]||TIPOS.familia,ini=a.hora?`${a.dia}T${a.hora}`:null,fin=agFin(a);
+    const now=ini&&ini<=ahora&&ahora<fin,past=fin&&fin<=ahora;
+    const el=document.createElement('div');el.className='ag-item'+(past?' past':'');el.style.setProperty('--c',t.c||'var(--mauve)');
+    el.innerHTML=`<div class="ag-time">${a.hora||'—'}${a.fin?`<small>a ${a.fin}</small>`:''}</div><div class="ag-body"><div class="ag-tag"></div><div class="ag-title"></div><div class="ag-place"></div>${a.nota?'<div class="ag-note"></div>':''}</div>`;
+    el.querySelector('.ag-tag').textContent=t.l.split(' ').slice(1).join(' ');
+    const ti=el.querySelector('.ag-title');ti.textContent=a.titulo;
+    if(now)ti.insertAdjacentHTML('beforeend','<span class="ag-badge now">ahora</span>');else if(a.id===proximo)ti.insertAdjacentHTML('beforeend','<span class="ag-badge next">próximo</span>');
+    el.querySelector('.ag-place').textContent='📍 '+a.lugar;
+    if(a.nota)el.querySelector('.ag-note').textContent=a.nota;
+    if(a.confirmar&&!past){const r=document.createElement('div');r.className='ag-rsvp';const cur=agResp[a.id];
+      [['si','✓ Voy'],['no','✗ No voy']].forEach(([v,l])=>{const b=document.createElement('button');b.className=v+(cur===v?' on':'');b.textContent=l;b.onclick=()=>agResponder(a,v);r.appendChild(b);});
+      el.querySelector('.ag-body').appendChild(r);}
+    L.appendChild(el);});
+}
+function agResponder(a,v){
+  agResp[a.id]=v;try{localStorage.setItem('ag_resp',JSON.stringify(agResp));}catch(e){}
+  agRender();
+  let nombre='';try{nombre=localStorage.getItem('fr_nombre')||'';}catch(e){}
+  if(!nombre){nombre=(prompt('¿Tu nombre? (para avisarle a Franco y Romina)')||'').trim();if(nombre)try{localStorage.setItem('fr_nombre',nombre);}catch(e){}}
+  const txt=`${v==='si'?'✅ Voy':'❌ No voy'} a *${a.titulo}* (${a.dia.slice(8)}/05${a.hora?' · '+a.hora:''})${nombre?'\n👤 '+nombre:''}`;
+  window.open(`https://wa.me/${WA_FRANCO}?text=${encodeURIComponent(txt)}`,'_blank');
+}
+fetch('agenda.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{AG=j.actividades||[];document.getElementById('ag-upd').textContent='Agenda actualizada: '+(j.actualizado||'');agRender();}).catch(()=>agRender());
+setInterval(()=>{if(AG.length)agRender();},60000);
+
+/* ══ FORMULARIOS ══ */
 let asistencia='';
 function selAsist(v){asistencia=v;document.getElementById('btn-si').classList.toggle('selected',v==='si');document.getElementById('btn-no').classList.toggle('selected',v==='no');}
 function toggleChip(el){el.classList.toggle('selected');}
