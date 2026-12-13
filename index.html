@@ -2,8 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Franco & Romina · 01.11.2026</title>
+<title>Franco & Romina · 27.05.2027 · Punta Cana</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="¡Nos casamos en Punta Cana! Viaje del 21 al 30 de mayo de 2027 · Ceremonia el jueves 27 · Grand Palladium Palace.">
+<meta property="og:title" content="Franco & Romina · ¡Nos casamos en Punta Cana!">
+<meta property="og:description" content="Viaje del 21 al 30 de mayo de 2027 · Ceremonia el jueves 27 de mayo · Grand Palladium Palace">
+<meta property="og:image" content="https://astegiano45-a11y.github.io/boda-franco-romina/logo_fr.png">
+<meta property="og:url" content="https://astegiano45-a11y.github.io/boda-franco-romina/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0b09">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -148,7 +155,8 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .tl-item.special::before{background:var(--gold);box-shadow:0 0 0 3px rgba(212,172,110,0.3);}
 .tl-hour{font-size:10px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
 .tl-event{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:white;}
-.tl-desc{font-size:12px;color:rgba(255,255,255,0.45);margin-top:2px;}
+.tl-desc{font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;text-shadow:0 1px 6px rgba(0,0,0,0.9);}
+.tl-event,.tl-hour{text-shadow:0 1px 8px rgba(0,0,0,0.8);}
 
 /* ══ DRESSCODE ══ */
 #dresscode{background:linear-gradient(160deg,#1a1410,#2a3535);text-align:center;padding:64px 24px;position:relative;overflow:hidden;}
@@ -285,6 +293,43 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 .full-plain{padding:64px 24px;width:100%;}
 .full-inner{max-width:480px;margin:0 auto;}
 
+/* ══ SAVE THE DATE ══ */
+.std{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px;width:100%;max-width:360px;animation:fadeUp 1s .75s ease both;}
+.std-item{background:rgba(13,11,9,0.45);border:1px solid rgba(212,172,110,0.3);border-radius:14px;padding:12px 6px;backdrop-filter:blur(6px);}
+.std-item.main{border-color:var(--gold);background:rgba(212,172,110,0.15);}
+.std-k{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);display:block;}
+.std-v{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);display:block;margin:4px 0 2px;}
+.std-s{font-size:10px;color:rgba(255,255,255,0.6);}
+
+/* ══ VUELOS ══ */
+.route{position:relative;margin:8px 0 18px;}
+.route svg{width:100%;height:auto;display:block;}
+.route .rpath{fill:none;stroke:rgba(212,172,110,0.55);stroke-width:2;stroke-dasharray:6 6;animation:dash 1.6s linear infinite;}
+@keyframes dash{to{stroke-dashoffset:-24;}}
+.route .rnode{fill:#0d0b09;stroke:var(--gold);stroke-width:2;}
+.route .rnode.hub{stroke:var(--teal2);fill:rgba(107,188,190,0.2);}
+.route .rnode.end{stroke:var(--rose);fill:rgba(232,196,192,0.25);}
+.route .rcode{font-family:'Playfair Display',serif;font-size:15px;fill:#fff;}
+.route .rcity{font-family:'Jost',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;fill:rgba(255,255,255,0.55);}
+.route .plane{font-size:16px;}
+.vuelo-card{background:rgba(255,255,255,0.06);border:1px solid rgba(212,172,110,0.2);border-radius:14px;padding:16px 18px;margin-bottom:12px;}
+.vuelo-card .vk{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.vuelo-card .vt{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#fff;margin-bottom:4px;}
+.vuelo-card .vd{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.7;}
+.vuelo-card .vd strong{color:var(--teal2);font-weight:400;}
+
+/* ══ CHECKLIST ══ */
+.check-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.07);}
+.check-item:last-child{border-bottom:none;}
+.check-ico{font-size:22px;line-height:1;min-width:28px;text-align:center;}
+.check-t{font-size:14px;color:#fff;font-weight:400;margin-bottom:3px;}
+.check-d{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.65;}
+.check-d a{color:var(--teal2);}
+
+/* chips de origen */
+.chips.origen .chip.selected{background:var(--teal);border-color:var(--teal);}
+.conf-label{font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:10px;}
+
 /* ornamentos */
 .ornament{color:var(--gold);opacity:.5;font-size:20px;letter-spacing:8px;display:block;text-align:center;margin:4px 0;}
 </style>
@@ -304,7 +349,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 </div>
 
 <!-- ══ MUSIC PLAYER ══ -->
-<div id="music-player">
+<div id="music-player" class="hidden">
   <div class="mp-label">♪ reproduciendo</div>
   <div class="mp-title" id="mp-title">Stayin' Alive</div>
   <div class="mp-artist" id="mp-artist">Gospel Choir</div>
@@ -329,8 +374,13 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
       <span class="hero-eyebrow">✦ nos casamos ✦</span>
       <h1 class="hero-names">Franco <span class="amp">&</span> Romina</h1>
       <div class="hero-divider-fancy"><span>💍</span></div>
-      <p class="hero-date">01 · 11 · 2026 · Punta Cana</p>
+      <p class="hero-date">27 · 05 · 2027 · Punta Cana</p>
       <p class="hero-sub">"Dos corazones viajeros encontraron su destino el uno en el otro."</p>
+      <div class="std">
+        <div class="std-item"><span class="std-k">salimos</span><span class="std-v">21</span><span class="std-s">vie · mayo</span></div>
+        <div class="std-item main"><span class="std-k">💍 boda</span><span class="std-v">27</span><span class="std-s">jue · mayo</span></div>
+        <div class="std-item"><span class="std-k">volvemos</span><span class="std-v">30</span><span class="std-s">dom · mayo</span></div>
+      </div>
       <div class="scroll-hint"><span>deslizá</span><div class="scroll-arrow"></div></div>
     </div>
   </div>
@@ -340,7 +390,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <div class="full-plain" style="background:linear-gradient(160deg,#1a1208,#2a2018);">
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale">
-      <img src="icono_ramo.png" alt="" class="section-icon">
+      <img src="icon_ramo.png" alt="" class="section-icon">
     </div>
     <span class="ornament reveal">❧ ✦ ❧</span>
     <span class="section-tag reveal">💑 nosotros</span>
@@ -372,7 +422,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <div class="full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
   <div class="full-inner">
     <div class="section-icon-wrap reveal-scale">
-      <img src="icono_estrella.png" alt="" class="section-icon">
+      <img src="icon_estrella.png" alt="" class="section-icon">
     </div>
     <span class="ornament reveal">❧ ✦ ❧</span>
     <span class="section-tag reveal">📸 fotos</span>
@@ -395,7 +445,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <!-- ══ COUNTDOWN ══ -->
 <div id="countdown">
   <div class="section-icon-wrap reveal-scale">
-    <img src="icono_anillos.png" alt="" class="section-icon">
+    <img src="icon_anillos.png" alt="" class="section-icon">
   </div>
   <span class="ornament reveal">✿ ✦ ✿</span>
   <span class="section-tag reveal">⏳ faltan...</span>
@@ -407,7 +457,11 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <div class="cd-item"><span class="cd-num" id="cd-m">--</span><span class="cd-label">min</span></div>
     <div class="cd-item"><span class="cd-num" id="cd-s">--</span><span class="cd-label">seg</span></div>
   </div>
-  <a class="btn-cal reveal delay-3" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Franco+%26+Romina&dates=20261101T180000Z/20261102T060000Z&details=Boda+en+Punta+Cana&location=Punta+Cana" target="_blank">📅 Agendar en Google Calendar</a>
+  <p class="reveal delay-2" style="font-size:12px;color:rgba(255,255,255,0.45);margin:-12px 0 22px;font-style:italic;">para el "sí" en Punta Cana · jueves 27 de mayo de 2027</p>
+  <div class="reveal delay-3" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+    <a class="btn-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Franco+%26+Romina+%F0%9F%92%8D&dates=20270527/20270528&details=Ceremonia+en+Punta+Cana+%C2%B7+horario+a+confirmar%0Ahttps%3A%2F%2Fastegiano45-a11y.github.io%2Fboda-franco-romina%2F&location=Grand+Palladium+Palace+Resort+Spa+%26+Casino%2C+Punta+Cana" target="_blank">📅 Agendar la boda</a>
+    <a class="btn-cal" style="background:transparent;border:1px solid rgba(255,255,255,0.3);" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Viaje+a+Punta+Cana+%C2%B7+Boda+Franco+%26+Romina+%F0%9F%8C%B4&dates=20270521/20270531&details=Viaje+del+21+al+30+de+mayo%0AEscala+en+Bogot%C3%A1+%C2%B7+Grand+Palladium+Palace%0Ahttps%3A%2F%2Fastegiano45-a11y.github.io%2Fboda-franco-romina%2F&location=Punta+Cana%2C+Rep%C3%BAblica+Dominicana" target="_blank">🌴 Agendar el viaje</a>
+  </div>
 </div>
 
 <!-- ══ LUGAR ══ -->
@@ -415,52 +469,122 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
   <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__5_.mp4" autoplay muted loop playsinline></video>
   <div class="poverlay"></div>
   <div class="pcontent">
-    <div class="section-icon-wrap reveal-scale"><img src="icono_estrella.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><img src="icon_estrella.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
     <span class="section-tag reveal">📍 dónde</span>
     <h2 class="section-title reveal delay-1">El gran día</h2>
     <div class="section-line reveal delay-2"></div>
     <div class="lugar-card reveal delay-2">
       <div class="lugar-img-wrap">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Punta Cana" onerror="this.style.display='none'">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Playa Bávaro, Punta Cana" onerror="this.style.display='none'">
         <div class="lugar-img-overlay"></div>
       </div>
       <div class="lugar-body">
-        <div class="lugar-type">Ceremonia · Celebración</div>
-        <div class="lugar-name">Punta Cana · Caribe</div>
-        <div class="lugar-addr">República Dominicana<br>01 Noviembre 2026 · Horario a confirmar</div>
-        <a class="btn-mapa" href="https://maps.app.goo.gl/PuntaCana" target="_blank">📍 Ver en mapa</a>
+        <div class="lugar-type">Ceremonia · Celebración · Alojamiento</div>
+        <div class="lugar-name">Grand Palladium Palace</div>
+        <div class="lugar-addr">Resort, Spa &amp; Casino · All inclusive<br>Av. Francia s/n · Playa Bávaro · Punta Cana, República Dominicana<br><span style="color:var(--gold);">Jueves 27 de mayo de 2027 · al atardecer (horario a confirmar)</span></div>
+        <a class="btn-mapa" href="https://www.google.com/maps/search/?api=1&query=Grand+Palladium+Palace+Resort+Spa+%26+Casino+Punta+Cana" target="_blank">📍 Ver en mapa</a>
       </div>
     </div>
+    <p class="reveal delay-3" style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.7;text-align:center;font-style:italic;">Todos nos alojamos en el mismo hotel, frente al mar, con acceso a los otros hoteles del complejo Palladium. 🌊</p>
   </div>
 </section>
+
+<!-- ══ CÓMO LLEGAMOS ══ -->
+<div class="full-plain reveal" style="background:linear-gradient(160deg,#10201f,#1a1410);">
+  <div class="full-inner">
+    <div class="section-icon-wrap reveal-scale"><img src="icon_coco.png" alt="" class="section-icon"></div>
+    <span class="ornament reveal">✿ ✦ ✿</span>
+    <span class="section-tag reveal">✈️ vuelos</span>
+    <h2 class="section-title reveal delay-1">Cómo llegamos</h2>
+    <div class="section-line reveal delay-2"></div>
+    <p class="reveal delay-2" style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:10px;">Salimos en dos grupos, uno desde <strong style="color:#fff;font-weight:400;">Córdoba</strong> y otro desde <strong style="color:#fff;font-weight:400;">Buenos Aires</strong>. Hacemos escala en <strong style="color:var(--teal2);font-weight:400;">Bogotá</strong>, nos encontramos todos en el aeropuerto ¡y seguimos juntos hasta Punta Cana! 🎉</p>
+
+    <div class="route reveal delay-2">
+      <svg viewBox="0 0 340 250" aria-label="Ruta Córdoba y Buenos Aires, escala en Bogotá, destino Punta Cana">
+        <path class="rpath" d="M60 215 C 70 170, 110 140, 170 128"/>
+        <path class="rpath" d="M280 215 C 270 170, 230 140, 170 128"/>
+        <path class="rpath" d="M170 128 C 170 95, 170 70, 170 42" style="stroke:rgba(232,196,192,0.7);"/>
+        <circle class="rnode" cx="60" cy="215" r="9"/>
+        <circle class="rnode" cx="280" cy="215" r="9"/>
+        <circle class="rnode hub" cx="170" cy="128" r="13"/>
+        <circle class="rnode end" cx="170" cy="32" r="13"/>
+        <text class="rcode" x="60" y="244" text-anchor="middle">COR</text>
+        <text class="rcity" x="60" y="196" text-anchor="middle">Córdoba</text>
+        <text class="rcode" x="280" y="244" text-anchor="middle">EZE</text>
+        <text class="rcity" x="280" y="196" text-anchor="middle">Buenos Aires</text>
+        <text class="rcode" x="196" y="126">BOG</text>
+        <text class="rcity" x="196" y="140">Bogotá · escala 1h30</text>
+        <text class="rcode" x="196" y="30">PUJ</text>
+        <text class="rcity" x="196" y="44">Punta Cana 🌴</text>
+        <circle r="4" fill="#d4ac6e"><animateMotion dur="3s" repeatCount="indefinite" path="M60 215 C 70 170, 110 140, 170 128"/></circle>
+        <circle r="4" fill="#d4ac6e"><animateMotion dur="3s" repeatCount="indefinite" path="M280 215 C 270 170, 230 140, 170 128"/></circle>
+        <circle r="4" fill="#e8c4c0"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M170 128 C 170 95, 170 70, 170 42"/></circle>
+      </svg>
+    </div>
+
+    <div class="vuelo-card reveal delay-2">
+      <div class="vk">Ida · viernes 21 de mayo</div>
+      <div class="vt">Córdoba / Buenos Aires → Bogotá → Punta Cana</div>
+      <div class="vd">Cada grupo vuela a Bogotá desde su ciudad. En la <strong>escala de 1h30</strong> nos juntamos todos en la puerta de embarque y tomamos el mismo vuelo a Punta Cana.<br>Del aeropuerto (PUJ) al hotel son unos 23 km.</div>
+    </div>
+    <div class="vuelo-card reveal delay-3">
+      <div class="vk">Vuelta · domingo 30 de mayo</div>
+      <div class="vt">Punta Cana → Bogotá → Córdoba / Buenos Aires</div>
+      <div class="vd">Volvemos juntos hasta Bogotá y ahí cada grupo sigue a su ciudad.</div>
+    </div>
+    <p class="reveal delay-3" style="font-size:11px;color:rgba(255,255,255,0.3);text-align:center;font-style:italic;">* Números de vuelo y horarios a confirmar · te los pasamos por WhatsApp</p>
+  </div>
+</div>
 
 <!-- ══ CRONOGRAMA ══ -->
 <section class="parallax-section reveal">
   <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__6_.mp4" autoplay muted loop playsinline></video>
   <div class="poverlay"></div>
   <div class="pcontent">
-    <div class="section-icon-wrap reveal-scale"><img src="icono_tortuga.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><img src="icon_tortuga.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">✿ ✦ ✿</span>
     <span class="section-tag reveal">🗓 itinerario</span>
-    <h2 class="section-title reveal delay-1">8 días en el Caribe</h2>
+    <h2 class="section-title reveal delay-1">10 días en el Caribe</h2>
     <div class="section-line reveal delay-2"></div>
     <div class="timeline">
-      <div class="tl-item reveal delay-1"><div class="tl-hour">Día 1 · Llegada</div><div class="tl-event">¡Aterrizamos en el Caribe! 🛬</div><div class="tl-desc">Check-in · Tarde libre · Primer atardecer</div></div>
-      <div class="tl-item reveal delay-2"><div class="tl-hour">Día 2 · Exploración</div><div class="tl-event">Conociendo Punta Cana 🌴</div><div class="tl-desc">Playa · Actividades grupales · Cena de bienvenida</div></div>
-      <div class="tl-item special reveal delay-2"><div class="tl-hour">Día 3 · ¡La noche! ✨</div><div class="tl-event">Despedida de solteros 🥂🎉</div><div class="tl-desc">Franco y Romina celebran por separado</div></div>
-      <div class="tl-item reveal delay-3"><div class="tl-hour">Día 4 · Relax</div><div class="tl-event">Día de playa y relax 🤿</div><div class="tl-desc">Snorkel · Deportes acuáticos · Spa</div></div>
-      <div class="tl-item highlight reveal delay-3"><div class="tl-hour">Día 5 · 💍 ¡LA BODA!</div><div class="tl-event">Ceremonia al atardecer</div><div class="tl-desc">Ceremonia · Cena de gala · Baile toda la noche 🌙</div></div>
-      <div class="tl-item reveal delay-4"><div class="tl-hour">Día 6</div><div class="tl-event">El día después 🌅</div><div class="tl-desc">Brunch · Excursión · Tarde libre</div></div>
-      <div class="tl-item reveal delay-4"><div class="tl-hour">Día 7 · Último día</div><div class="tl-event">Despedida del paraíso 🌊</div><div class="tl-desc">Playa · Compras · Cena de despedida</div></div>
-      <div class="tl-item reveal delay-5"><div class="tl-hour">Día 8 · Regreso</div><div class="tl-event">Hasta la próxima aventura 🛫</div><div class="tl-desc">Check-out · Vuelo · ¡Con el corazón lleno!</div></div>
+      <div class="tl-item reveal delay-1"><div class="tl-hour">Vie 21 · Salida</div><div class="tl-event">¡Nos vamos! ✈️</div><div class="tl-desc">Vuelos desde Córdoba y Buenos Aires · Encuentro en Bogotá · Llegada a Punta Cana y check-in</div></div>
+      <div class="tl-item reveal delay-2"><div class="tl-hour">Sáb 22</div><div class="tl-event">Primer día de playa 🌴</div><div class="tl-desc">Pileta · Playa Bávaro · Primer atardecer juntos</div></div>
+      <div class="tl-item reveal delay-2"><div class="tl-hour">Dom 23</div><div class="tl-event">Explorando Punta Cana 🚤</div><div class="tl-desc">Día libre · Excursiones opcionales</div></div>
+      <div class="tl-item special reveal delay-2"><div class="tl-hour">Lun 24 · ¡La noche! ✨</div><div class="tl-event">Despedida de solteros 🥂🎉</div><div class="tl-desc">Franco y Romina celebran por separado</div></div>
+      <div class="tl-item reveal delay-3"><div class="tl-hour">Mar 25</div><div class="tl-event">Relax y recuperación 🤿</div><div class="tl-desc">Snorkel · Deportes acuáticos · Spa</div></div>
+      <div class="tl-item reveal delay-3"><div class="tl-hour">Mié 26 · Previa</div><div class="tl-event">Noche de bienvenida 🍹</div><div class="tl-desc">Nos juntamos todos antes del gran día</div></div>
+      <div class="tl-item highlight reveal delay-3"><div class="tl-hour">Jue 27 · 💍 ¡LA BODA!</div><div class="tl-event">Ceremonia al atardecer</div><div class="tl-desc">Ceremonia frente al mar · Cena · Baile toda la noche 🌙</div></div>
+      <div class="tl-item reveal delay-4"><div class="tl-hour">Vie 28</div><div class="tl-event">El día después 🌅</div><div class="tl-desc">Brunch · Playa · Tarde libre</div></div>
+      <div class="tl-item reveal delay-4"><div class="tl-hour">Sáb 29 · Último día</div><div class="tl-event">Despedida del paraíso 🌊</div><div class="tl-desc">Playa · Compras · Cena de despedida</div></div>
+      <div class="tl-item reveal delay-5"><div class="tl-hour">Dom 30 · Regreso</div><div class="tl-event">Hasta la próxima aventura 🛫</div><div class="tl-desc">Check-out · Vuelo vía Bogotá · ¡Con el corazón lleno!</div></div>
     </div>
+    <p style="font-size:11px;color:rgba(255,255,255,0.35);text-align:center;font-style:italic;margin-top:6px;">* Actividades sujetas a cambios</p>
   </div>
 </section>
 
+<!-- ══ ANTES DE VIAJAR ══ -->
+<div class="full-plain reveal" style="background:linear-gradient(160deg,#1a1410,#10201f);">
+  <div class="full-inner">
+    <div class="section-icon-wrap reveal-scale"><img src="icon_estrella.png" alt="" class="section-icon"></div>
+    <span class="ornament reveal">❧ ✦ ❧</span>
+    <span class="section-tag reveal">🧳 checklist</span>
+    <h2 class="section-title reveal delay-1">Antes de viajar</h2>
+    <div class="section-line reveal delay-2"></div>
+    <div class="form-card reveal delay-2" style="padding:6px 20px;">
+      <div class="check-item"><div class="check-ico">🛂</div><div><div class="check-t">Pasaporte vigente</div><div class="check-d">El DNI no sirve para República Dominicana. Conviene que el pasaporte tenga al menos 6 meses de vigencia. Si tenés que sacarlo o renovarlo, hacelo con tiempo.</div></div></div>
+      <div class="check-item"><div class="check-ico">📲</div><div><div class="check-t">E-Ticket de República Dominicana</div><div class="check-d">Formulario obligatorio y gratuito de migración y aduana. Se completa online unos días antes de volar, en <a href="https://eticket.migracion.gob.do/" target="_blank">eticket.migracion.gob.do</a>, y se guarda el código QR.</div></div></div>
+      <div class="check-item"><div class="check-ico">🛡️</div><div><div class="check-t">Asistencia al viajero</div><div class="check-d">Muy recomendable, que cubra todo el viaje (21 al 30 de mayo).</div></div></div>
+      <div class="check-item"><div class="check-ico">🔌</div><div><div class="check-t">Adaptador de enchufe</div><div class="check-d">Allá se usan enchufes de patas planas (tipo americano) y 110V. Llevá un adaptador.</div></div></div>
+      <div class="check-item"><div class="check-ico">💵</div><div><div class="check-t">Dólares en efectivo</div><div class="check-d">El hotel es all inclusive, pero vienen bien para propinas, excursiones y compras.</div></div></div>
+      <div class="check-item"><div class="check-ico">☀️</div><div><div class="check-t">Protector solar y repelente</div><div class="check-d">El sol del Caribe no perdona 😎</div></div></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ DRESSCODE ══ -->
 <div id="dresscode">
-  <div class="section-icon-wrap reveal-scale"><img src="icono_ramo.png" alt="" class="section-icon"></div>
+  <div class="section-icon-wrap reveal-scale"><img src="icon_ramo.png" alt="" class="section-icon"></div>
   <span class="ornament reveal">❧ ✦ ❧</span>
   <span class="section-tag reveal">👗 vestimenta</span>
   <h2 class="section-title reveal delay-1">Dresscode</h2>
@@ -482,7 +606,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
   <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__9_.mp4" autoplay muted loop playsinline></video>
   <div class="poverlay"></div>
   <div class="pcontent">
-    <div class="section-icon-wrap reveal-scale"><img src="icono_coco.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><img src="icon_coco.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">✿ ✦ ✿</span>
     <span class="section-tag reveal">💳 viaje</span>
     <h2 class="section-title reveal delay-1">Plan de cuotas</h2>
@@ -502,7 +626,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <!-- ══ PLAYLIST ══ -->
 <div class="full-plain reveal" style="background:linear-gradient(160deg,#1a1208,#2a2018);">
   <div class="full-inner">
-    <div class="section-icon-wrap reveal-scale"><img src="icono_anillos.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><img src="icon_anillos.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">❧ ✦ ❧</span>
     <span class="section-tag reveal">🎵 música</span>
     <h2 class="section-title reveal delay-1">Nuestra Playlist</h2>
@@ -529,7 +653,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <!-- ══ BUZÓN ══ -->
 <div class="full-plain reveal" style="background:linear-gradient(160deg,#2a2018,#1a2828);">
   <div class="full-inner">
-    <div class="section-icon-wrap reveal-scale"><img src="icono_ramo.png" alt="" class="section-icon"></div>
+    <div class="section-icon-wrap reveal-scale"><img src="icon_ramo.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">✿ ✦ ✿</span>
     <span class="section-tag reveal">💌 deseos</span>
     <h2 class="section-title reveal delay-1">Buzón de deseos</h2>
@@ -549,7 +673,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 <!-- ══ CONFIRMACIÓN ══ -->
 <div id="confirmacion">
-  <div class="section-icon-wrap reveal-scale"><img src="icono_anillos.png" alt="" class="section-icon"></div>
+  <div class="section-icon-wrap reveal-scale"><img src="icon_anillos.png" alt="" class="section-icon"></div>
   <span class="ornament reveal">❧ ✦ ❧</span>
   <span class="section-tag reveal">✅ asistencia</span>
   <h2 class="section-title reveal delay-1">Confirmación</h2>
@@ -560,16 +684,23 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <button class="asist-btn" id="btn-no" onclick="selAsist('no')">✗ No podré ir</button>
   </div>
   <input class="conf-field reveal delay-3" id="conf-nombre" type="text" placeholder="Tu nombre y apellido">
+  <input class="conf-field reveal delay-3" id="conf-cant" type="number" min="1" placeholder="¿Cuántos viajan? (incluyéndote)">
+  <p class="conf-label reveal delay-3">¿Desde dónde salís?</p>
+  <div class="chips origen reveal delay-3" id="chips-origen">
+    <button class="chip" onclick="selOrigen(this)">✈️ Córdoba</button>
+    <button class="chip" onclick="selOrigen(this)">✈️ Buenos Aires</button>
+    <button class="chip" onclick="selOrigen(this)">Otro lugar</button>
+  </div>
   <textarea class="conf-field reveal delay-3" id="conf-msg" placeholder="Mensaje opcional..."></textarea>
   <p class="reveal delay-3" style="font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:10px;">¿Tenés alguna restricción alimentaria?</p>
-  <div class="chips reveal delay-3">
+  <div class="chips dieta reveal delay-3">
     <button class="chip" onclick="toggleChip(this)">Celíac@</button>
     <button class="chip" onclick="toggleChip(this)">Vegetarian@</button>
     <button class="chip" onclick="toggleChip(this)">Hipertensión</button>
     <button class="chip" onclick="toggleChip(this)">Diabétic@</button>
     <button class="chip" onclick="toggleChip(this)">Ninguna</button>
   </div>
-  <p class="conf-nota reveal delay-4">Confirmá antes del <strong style="color:var(--teal2);">Agosto 2026</strong></p>
+  <p class="conf-nota reveal delay-4">Confirmá <strong style="color:var(--teal2);">cuanto antes</strong> así reservamos vuelos y habitaciones juntos 🙌</p>
   <div class="wa-btns reveal delay-4">
     <a class="btn-wa" href="#" onclick="confirmar('franco',event)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.062.524 4.004 1.443 5.702L0 24l6.479-1.424A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.372l-.359-.213-3.724.818.836-3.624-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
@@ -596,7 +727,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <footer>
   <img src="logo_fr.png" alt="Logo" class="f-logo">
   <div class="f-names">Franco & Romina</div>
-  <p>01 · 11 · 2026 · Punta Cana 🌴</p>
+  <p>27 · 05 · 2027 · Grand Palladium Palace · Punta Cana 🌴</p>
   <p style="margin-top:8px;">Con todo nuestro amor, los esperamos 🤍</p>
   <span class="ornament" style="margin-top:16px;display:block;">❧ ✦ ❧</span>
 </footer>
@@ -733,16 +864,16 @@ buildDots();
 document.getElementById('mp-toggle-btn').classList.add('show');
 function updateUI(){document.getElementById('mp-title').textContent=SONGS[current].title;document.getElementById('mp-artist').textContent=SONGS[current].artist;document.getElementById('mp-fill').style.width='0%';document.querySelectorAll('.mp-dot').forEach((d,i)=>d.classList.toggle('active',i===current));document.querySelectorAll('.pl-track').forEach((t,i)=>t.classList.toggle('active-track',i===current));}
 function startFill(){clearInterval(fillTimer);fillTimer=setInterval(()=>{const a=getAudio(current);if(a.duration)document.getElementById('mp-fill').style.width=(a.currentTime/a.duration*100)+'%';},500);}
-function playSong(idx){getAudio(current).pause();getAudio(current).currentTime=0;current=idx;updateUI();const a=getAudio(current);a.play().then(()=>{isPlaying=true;document.getElementById('mp-play').textContent='⏸';document.getElementById('mp-play').classList.add('is-playing');startFill();}).catch(()=>{});a.onended=()=>playSong((current+1)%SONGS.length);}
+function playSong(idx){if(!playerVisible){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');}getAudio(current).pause();getAudio(current).currentTime=0;current=idx;updateUI();const a=getAudio(current);a.play().then(()=>{isPlaying=true;document.getElementById('mp-play').textContent='⏸';document.getElementById('mp-play').classList.add('is-playing');startFill();}).catch(()=>{});a.onended=()=>playSong((current+1)%SONGS.length);}
 function togglePlay(){const a=getAudio(current);if(isPlaying){a.pause();isPlaying=false;document.getElementById('mp-play').textContent='▶';document.getElementById('mp-play').classList.remove('is-playing');clearInterval(fillTimer);}else{a.play().then(()=>{isPlaying=true;document.getElementById('mp-play').textContent='⏸';document.getElementById('mp-play').classList.add('is-playing');startFill();}).catch(()=>{});}}
 function nextSong(){playSong((current+1)%SONGS.length);}
 function prevSong(){playSong((current-1+SONGS.length)%SONGS.length);}
 function seekAudio(e){const a=getAudio(current);if(!a.duration)return;const r=document.getElementById('mp-bar').getBoundingClientRect();a.currentTime=((e.clientX-r.left)/r.width)*a.duration;}
-let playerVisible=true;
+let playerVisible=false;
 function togglePlayerUI(){playerVisible=!playerVisible;document.getElementById('music-player').classList.toggle('hidden',!playerVisible);}
 
 /* ══ COUNTDOWN ══ */
-const BODA=new Date('2026-11-01T18:00:00');
+const BODA=new Date('2027-05-27T17:00:00-04:00'); // Punta Cana (UTC-4) · hora a confirmar
 function tick(){const d=BODA-new Date();if(d<=0)return;document.getElementById('cd-d').textContent=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('cd-h').textContent=String(Math.floor((d%86400000)/3600000)).padStart(2,'0');document.getElementById('cd-m').textContent=String(Math.floor((d%3600000)/60000)).padStart(2,'0');document.getElementById('cd-s').textContent=String(Math.floor((d%60000)/1000)).padStart(2,'0');}
 tick();setInterval(tick,1000);
 
@@ -750,7 +881,9 @@ tick();setInterval(tick,1000);
 let asistencia='';
 function selAsist(v){asistencia=v;document.getElementById('btn-si').classList.toggle('selected',v==='si');document.getElementById('btn-no').classList.toggle('selected',v==='no');}
 function toggleChip(el){el.classList.toggle('selected');}
-function confirmar(quien,e){e.preventDefault();const nombre=document.getElementById('conf-nombre').value.trim(),msg=document.getElementById('conf-msg').value.trim(),dietas=[...document.querySelectorAll('.chip.selected')].map(c=>c.textContent).join(', ');if(!nombre){alert('Por favor ingresá tu nombre');return;}const at=asistencia==='si'?'✅ SÍ asistiré':asistencia==='no'?'❌ NO podré ir':'(sin confirmar)';let txt=`🌴 *Boda Franco & Romina · Nov 2026*\n\n${at}\n👤 *Nombre:* ${nombre}`;if(dietas)txt+=`\n🍽️ *Dieta:* ${dietas}`;if(msg)txt+=`\n💬 *Mensaje:* ${msg}`;window.open(`https://wa.me/${quien==='franco'?WA_FRANCO:WA_ROMINA}?text=${encodeURIComponent(txt)}`,'_blank');}
+let origen='';
+function selOrigen(el){document.querySelectorAll('#chips-origen .chip').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');origen=el.textContent.replace('✈️','').trim();}
+function confirmar(quien,e){e.preventDefault();const nombre=document.getElementById('conf-nombre').value.trim(),msg=document.getElementById('conf-msg').value.trim(),dietas=[...document.querySelectorAll('.chips.dieta .chip.selected')].map(c=>c.textContent).join(', ');if(!nombre){alert('Por favor ingresá tu nombre');return;}const at=asistencia==='si'?'✅ SÍ asistiré':asistencia==='no'?'❌ NO podré ir':'(sin confirmar)';const cant=document.getElementById('conf-cant').value.trim();let txt=`🌴 *Boda Franco & Romina · 27 de mayo de 2027*\n\n${at}\n👤 *Nombre:* ${nombre}`;if(cant)txt+=`\n👥 *Viajan:* ${cant}`;if(origen)txt+=`\n✈️ *Sale desde:* ${origen}`;if(dietas)txt+=`\n🍽️ *Dieta:* ${dietas}`;if(msg)txt+=`\n💬 *Mensaje:* ${msg}`;window.open(`https://wa.me/${quien==='franco'?WA_FRANCO:WA_ROMINA}?text=${encodeURIComponent(txt)}`,'_blank');}
 function enviarPlaylist(e){e.preventDefault();const n=document.getElementById('pl-nombre').value.trim(),c=document.getElementById('pl-cancion').value.trim();if(!n||!c){alert('Completá tu nombre y la canción');return;}window.open(`https://wa.me/${WA_FRANCO}?text=${encodeURIComponent('🎵 *Sugerencia · Boda Franco & Romina*\n👤 '+n+'\n🎶 '+c)}`,'_blank');}
 function enviarBuzon(e){e.preventDefault();const n=document.getElementById('bz-nombre').value.trim(),m=document.getElementById('bz-mensaje').value.trim();if(!n||!m){alert('Completá tu nombre y tu mensaje');return;}window.open(`https://wa.me/${WA_ROMINA}?text=${encodeURIComponent('💌 *Buzón de deseos · Boda Franco & Romina*\n👤 '+n+'\n✨ '+m)}`,'_blank');}
 </script>
