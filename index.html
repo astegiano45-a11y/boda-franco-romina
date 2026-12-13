@@ -18,6 +18,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="F&R Punta Cana">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "4d6d10fd-9e1e-4f5b-9a9a-80eb6d6c0cca",
+    serviceWorkerPath: "boda-franco-romina/sw.js",
+    serviceWorkerUpdaterPath: "boda-franco-romina/sw.js",
+    serviceWorkerParam: { scope: "/boda-franco-romina/" },
+    promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false,
+      text: { actionMessage: "¿Querés que te avisemos de cada actividad en Punta Cana?", acceptButton: "Sí, avisame", cancelButton: "Ahora no" } }] } }
+  });
+  window.__os = OneSignal;
+  actualizarBotonAvisos();
+  OneSignal.Notifications.addEventListener('permissionChange', actualizarBotonAvisos);
+});
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -604,6 +621,12 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
       <div id="install-ios" style="display:none;"><ol><li>Abrí esta página en <b>Safari</b></li><li>Tocá el botón <b>Compartir</b> ⬆︎</li><li>Elegí <b>“Agregar a inicio”</b></li></ol></div>
       <div id="install-other" style="display:none;"><ol><li>Abrí esta página en <b>Chrome</b></li><li>Tocá el menú <b>⋮</b></li><li>Elegí <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b></li></ol></div>
     </div>
+    <div class="install-card" id="avisos-card" style="border-color:rgba(212,172,110,0.4);">
+      <h4>🔔 Avisos en el celular</h4>
+      <p id="avisos-txt">Activalos y te llega un aviso antes de cada actividad: buffet, actividades de playa, cenas, encuentros de la familia.</p>
+      <button class="btn-install" id="btn-avisos" style="background:var(--gold2);" onclick="activarAvisos()">🔔 Activar avisos</button>
+      <p id="avisos-ios" style="display:none;margin-top:8px;font-size:11px;color:var(--gold);">En iPhone primero instalá la app (pasos de arriba) y abrila desde el ícono; ahí vas a poder activar los avisos.</p>
+    </div>
     <div class="ag-filters" id="ag-filters"></div>
   </div>
   <div class="ag-days" id="ag-days"></div>
@@ -980,6 +1003,19 @@ let installEvt=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;
     document.getElementById('install-other').style.display='none';document.getElementById('install-android').style.display='block';});
 })();
+async function activarAvisos(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ios&&!ES_APP){document.getElementById('avisos-ios').style.display='block';return;}
+  if(!window.__os){alert('Un segundito, se está cargando… probá de nuevo.');return;}
+  try{await window.__os.Notifications.requestPermission();}catch(e){}
+  actualizarBotonAvisos();
+}
+function actualizarBotonAvisos(){
+  const b=document.getElementById('btn-avisos'),t=document.getElementById('avisos-txt');if(!b)return;
+  const ok=window.__os&&window.__os.Notifications.permission;
+  if(ok){b.textContent='✓ Avisos activados';b.disabled=true;b.style.opacity=.7;t.textContent='¡Listo! Te vamos a avisar antes de cada actividad 🌴';}
+  else if(typeof Notification!=='undefined'&&Notification.permission==='denied'){b.textContent='Avisos bloqueados';b.disabled=true;t.textContent='Los bloqueaste en este celular. Para activarlos, habilitá las notificaciones de esta app en los ajustes del teléfono.';}
+}
 function instalarApp(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});}
 
 /* ══ AGENDA ══ */

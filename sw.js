@@ -2,7 +2,8 @@
    - La app se abre aunque no haya internet (guarda la página, íconos y la agenda).
    - La agenda (agenda.json) se busca primero en internet, así siempre está actualizada.
    - Los videos no se guardan (pesan mucho). */
-const CACHE = 'fr-v1';
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {} // avisos (OneSignal)
+const CACHE = 'fr-v2';
 const CORE = [
   './', './index.html', './agenda.json', './manifest.webmanifest',
   './logo_fr.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
@@ -40,10 +41,4 @@ self.addEventListener('fetch', e => {
   } else {
     e.respondWith(caches.match(req).then(r => r || fetch(req)));
   }
-});
-
-/* Al tocar una notificación, abrir la app en la agenda */
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil(clients.openWindow('./?app=1#agenda'));
 });
