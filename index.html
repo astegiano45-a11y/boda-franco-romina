@@ -293,6 +293,11 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 .full-plain{padding:64px 24px;width:100%;}
 .full-inner{max-width:480px;margin:0 auto;}
 
+/* ══ VIDEO DE FONDO EN SECCIONES ══ */
+.sec-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.sec-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,9,0.75),rgba(13,11,9,0.55) 45%,rgba(13,11,9,0.85));}
+.has-video>*:not(.sec-video):not(.sec-ov){position:relative;z-index:2;}
+
 /* ══ SAVE THE DATE ══ */
 .std{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:22px;width:100%;max-width:360px;animation:fadeUp 1s .75s ease both;}
 .std-item{background:rgba(13,11,9,0.45);border:1px solid rgba(212,172,110,0.3);border-radius:14px;padding:12px 6px;backdrop-filter:blur(6px);}
@@ -442,7 +447,8 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 </div>
 
 <!-- ══ COUNTDOWN ══ -->
-<div id="countdown">
+<div id="countdown" class="has-video">
+  <video class="sec-video" autoplay muted loop playsinline preload="metadata" src="https://assets.mixkit.co/videos/5223/5223-720.mp4"></video><div class="sec-ov"></div>
   <div class="section-icon-wrap reveal-scale">
     <img src="icon_anillos.png" alt="" class="section-icon">
   </div>
@@ -582,7 +588,8 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 </div>
 
 <!-- ══ DRESSCODE ══ -->
-<div id="dresscode">
+<div id="dresscode" class="has-video">
+  <video class="sec-video" autoplay muted loop playsinline preload="metadata" src="https://assets.mixkit.co/videos/51230/51230-720.mp4"></video><div class="sec-ov"></div>
   <div class="section-icon-wrap reveal-scale"><img src="icon_ramo.png" alt="" class="section-icon"></div>
   <span class="ornament reveal">❧ ✦ ❧</span>
   <span class="section-tag reveal">👗 vestimenta</span>
