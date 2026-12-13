@@ -339,8 +339,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <!-- PÉTALOS -->
 <div id="petals-container"></div>
 
-<audio id="audio-0" src="Stayin__Alive__Gospel___Choir_.mp3" preload="metadata"></audio>
-<audio id="audio-1" src="Stand_By_Me_-_Music_Travel_Love__At_Al_Ain_.mp3" preload="metadata"></audio>
+<div id="audios"></div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="closeLightbox()">
@@ -365,7 +364,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 <!-- ══════ HERO ══════ -->
 <section id="hero" class="parallax-section">
-  <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__5_.mp4" autoplay muted loop playsinline></video>
+  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/51500/51500-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__5_.mp4" type="video/mp4"></video>
   <div class="poverlay"></div>
   <div class="particles" id="particles"></div>
   <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;">
@@ -466,7 +465,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 <!-- ══ LUGAR ══ -->
 <section class="parallax-section reveal">
-  <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__5_.mp4" autoplay muted loop playsinline></video>
+  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/1170/1170-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__5_.mp4" type="video/mp4"></video>
   <div class="poverlay"></div>
   <div class="pcontent">
     <div class="section-icon-wrap reveal-scale"><img src="icon_estrella.png" alt="" class="section-icon"></div>
@@ -539,7 +538,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 <!-- ══ CRONOGRAMA ══ -->
 <section class="parallax-section reveal">
-  <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__6_.mp4" autoplay muted loop playsinline></video>
+  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/44392/44392-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__6_.mp4" type="video/mp4"></video>
   <div class="poverlay"></div>
   <div class="pcontent">
     <div class="section-icon-wrap reveal-scale"><img src="icon_tortuga.png" alt="" class="section-icon"></div>
@@ -603,7 +602,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 <!-- ══ CUOTAS ══ -->
 <section class="parallax-section reveal">
-  <video class="pbg" src="Yellow_Simple_IU_UX_Design_App__9_.mp4" autoplay muted loop playsinline></video>
+  <video class="pbg" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/44499/44499-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__9_.mp4" type="video/mp4"></video>
   <div class="poverlay"></div>
   <div class="pcontent">
     <div class="section-icon-wrap reveal-scale"><img src="icon_coco.png" alt="" class="section-icon"></div>
@@ -633,10 +632,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <div class="section-line reveal delay-2"></div>
     <div class="reveal delay-2" style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,172,110,0.15);border-radius:14px;padding:18px 16px;margin-bottom:16px;">
       <p style="font-size:9px;color:rgba(255,255,255,0.25);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">tocá para reproducir</p>
-      <div id="playlist-display">
-        <div class="pl-track active-track" data-idx="0" onclick="playSong(0)"><span class="pl-num">01</span><div class="pl-info"><div class="pl-tname">Stayin' Alive</div><div class="pl-artist">Gospel Choir</div></div><span class="pl-note">♪</span></div>
-        <div class="pl-track" data-idx="1" onclick="playSong(1)"><span class="pl-num">02</span><div class="pl-info"><div class="pl-tname">Stand By Me</div><div class="pl-artist">Music Travel Love</div></div><span class="pl-note">♪</span></div>
-      </div>
+      <div id="playlist-display"></div>
     </div>
     <div class="form-card reveal delay-3">
       <h3>¿Qué tema no puede faltar? 🎶</h3>
@@ -856,7 +852,24 @@ function guardarYrefrescar(){
 guardarYrefrescar();
 
 /* ══ MÚSICA ══ */
-const SONGS=[{audioId:'audio-0',title:"Stayin' Alive",artist:'Gospel Choir'},{audioId:'audio-1',title:'Stand By Me',artist:'Music Travel Love'}];
+/* Para sumar un tema: subí el .mp3 al repo y agregá una línea acá */
+const SONGS=[
+  {file:'Stayin__Alive__Gospel___Choir_.mp3', title:"Stayin' Alive", artist:'Gospel Choir'},
+  {file:'Stand_By_Me_-_Music_Travel_Love__At_Al_Ain_.mp3', title:'Stand By Me', artist:'Music Travel Love'},
+];
+(function(){
+  const box=document.getElementById('audios'), list=document.getElementById('playlist-display');
+  SONGS.forEach((s,i)=>{
+    s.audioId='audio-'+i;
+    const a=document.createElement('audio'); a.id=s.audioId; a.src=s.file; a.preload='none'; box.appendChild(a);
+    const t=document.createElement('div'); t.className='pl-track'+(i===0?' active-track':''); t.dataset.idx=i; t.onclick=()=>playSong(i);
+    t.innerHTML=`<span class="pl-num">${String(i+1).padStart(2,'0')}</span><div class="pl-info"><div class="pl-tname"></div><div class="pl-artist"></div></div><span class="pl-note">♪</span>`;
+    t.querySelector('.pl-tname').textContent=s.title; t.querySelector('.pl-artist').textContent=s.artist;
+    list.appendChild(t);
+  });
+  document.getElementById('mp-title').textContent=SONGS[0].title;
+  document.getElementById('mp-artist').textContent=SONGS[0].artist;
+})();
 let current=0,isPlaying=false,fillTimer=null;
 function getAudio(i){return document.getElementById(SONGS[i].audioId);}
 function buildDots(){const c=document.getElementById('mp-dots');c.innerHTML='';SONGS.forEach((_,i)=>{const d=document.createElement('span');d.className='mp-dot'+(i===current?' active':'');d.onclick=()=>playSong(i);c.appendChild(d);});}
