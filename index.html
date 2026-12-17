@@ -92,6 +92,19 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .cal-info b{display:block;font-family:'Dancing Script',cursive;font-style:normal;font-size:24px;color:var(--gold);font-weight:600;}
 .cal-legend{margin-top:6px;text-align:center;font-size:14px;font-style:italic;color:rgba(255,255,255,.6);}
 .cal-sw{display:inline-block;width:22px;height:10px;border-radius:5px;background:rgba(212,172,110,.45);vertical-align:middle;}
+
+/* ══ CARRUSEL HOTEL ══ */
+.hc{position:relative;}
+.hc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.hc-track::-webkit-scrollbar{display:none;}
+.hc-slide{flex:0 0 100%;margin:0;position:relative;height:230px;scroll-snap-align:start;}
+.hc-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+.hc-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 22px;font-size:12px;letter-spacing:1px;color:#fff;background:linear-gradient(transparent,rgba(13,11,9,.8));}
+.hc-btn{position:absolute;top:50%;transform:translateY(-60%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(13,11,9,.45);color:#fff;font-size:22px;line-height:30px;cursor:pointer;}
+.hc-btn.prev{left:8px;}.hc-btn.next{right:8px;}
+.hc-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;}
+.hc-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .3s;}
+.hc-dots span.on{background:var(--gold);width:16px;border-radius:3px;}
 /* ══ HERO ══ */
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;}
 #hero .pcontent{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;}
@@ -525,9 +538,27 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <h2 class="section-title reveal delay-1">El gran día</h2>
     <div class="section-line reveal delay-2"></div>
     <div class="lugar-card reveal delay-2">
-      <div class="lugar-img-wrap">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Playa Bávaro, Punta Cana" onerror="this.style.display='none'">
-        <div class="lugar-img-overlay"></div>
+      <div class="hc" id="hc">
+        <div class="hc-track" id="hc-track">
+          <figure class="hc-slide"><img src="hotel/resort.jpg" alt="El resort frente al mar" loading="lazy"><figcaption>El resort frente al mar</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/habitacion.jpg" alt="Habitaciones con vista al mar" loading="lazy"><figcaption>Habitaciones con vista al mar</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/piscina-boca-chica.jpg" alt="Piscina Boca Chica" loading="lazy"><figcaption>Piscina Boca Chica</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/pileta-playa.jpg" alt="Piletas a pasos de la playa" loading="lazy"><figcaption>Piletas a pasos de la playa</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/lobby.jpg" alt="Lobby del Palace" loading="lazy"><figcaption>Lobby del Palace</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/spa.jpg" alt="Spa Zentropia" loading="lazy"><figcaption>Spa Zentropia</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/piscina-samana.jpg" alt="Piscina Samaná" loading="lazy"><figcaption>Piscina Samaná</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/piscina-bavaro.jpg" alt="Piscina del Select Bávaro" loading="lazy"><figcaption>Piscina del Select Bávaro</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/el-dorado.jpg" alt="Restaurante El Dorado" loading="lazy"><figcaption>Restaurante El Dorado</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/sumptuori.jpg" alt="Restaurante Sumptuori" loading="lazy"><figcaption>Restaurante Sumptuori</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/bhogali.jpg" alt="Restaurante Bhogali" loading="lazy"><figcaption>Restaurante Bhogali</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/portofino.jpg" alt="Restaurante Portofino" loading="lazy"><figcaption>Restaurante Portofino</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/kids-club.jpg" alt="Club de chicos" loading="lazy"><figcaption>Club de chicos</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/pickleball.jpg" alt="Canchas de pickleball" loading="lazy"><figcaption>Canchas de pickleball</figcaption></figure>
+          <figure class="hc-slide"><img src="hotel/mapa-resort.jpg" alt="Mapa del complejo (tocá para ampliar)" loading="lazy" onclick="window.open('hotel/mapa-resort-grande.jpg','_blank')" style="cursor:zoom-in"><figcaption>Mapa del complejo (tocá para ampliar)</figcaption></figure>
+        </div>
+        <button class="hc-btn prev" type="button" aria-label="Anterior" onclick="hcMove(-1)">‹</button>
+        <button class="hc-btn next" type="button" aria-label="Siguiente" onclick="hcMove(1)">›</button>
+        <div class="hc-dots" id="hc-dots"></div>
       </div>
       <div class="lugar-body">
         <div class="lugar-type">Ceremonia · Celebración · Alojamiento</div>
@@ -1109,6 +1140,18 @@ function enviarBuzon(e){e.preventDefault();const n=document.getElementById('bz-n
   }
   elegir(25);
   window.addEventListener('resize',()=>{const s=grid.querySelector('.cal-d.sel');if(s)elegir(+s.dataset.d);});
+})();
+
+/* ══ CARRUSEL HOTEL ══ */
+(function(){
+  const t=document.getElementById('hc-track'),d=document.getElementById('hc-dots');if(!t)return;
+  const n=t.children.length;for(let i=0;i<n;i++)d.appendChild(document.createElement('span'));
+  const idx=()=>Math.round(t.scrollLeft/t.clientWidth);
+  const paint=()=>{[...d.children].forEach((e,i)=>e.classList.toggle('on',i===idx()));};
+  window.hcMove=k=>{const i=(idx()+k+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});};
+  t.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});paint();
+  let pausa=0;['touchstart','pointerdown'].forEach(ev=>t.addEventListener(ev,()=>pausa=Date.now(),{passive:true}));
+  setInterval(()=>{if(Date.now()-pausa>8000&&t.getBoundingClientRect().top<innerHeight)hcMove(1);},4500);
 })();
 </script>
 </body>
