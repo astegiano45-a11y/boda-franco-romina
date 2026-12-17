@@ -329,7 +329,9 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 /* ══ MUSIC PLAYER ══ */
 
-#portada{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 40%,#2a2018,#0d0b09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .9s ease,visibility .9s;}
+#portada{position:fixed;inset:0;z-index:2000;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2018,#0d0b09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .9s ease,visibility .9s;}
+.pt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+.pt-ov{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(13,11,9,0.3),rgba(13,11,9,0.15) 40%,rgba(13,11,9,0.6) 80%,rgba(13,11,9,0.92));}
 #portada.fuera{opacity:0;visibility:hidden;}
 #portada video{width:min(330px,80vw);-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);animation:fadeUp 1.2s ease both;}
 .pt-names{font-family:'Dancing Script',cursive;font-size:clamp(40px,12vw,58px);color:#fff;animation:fadeUp 1s .3s ease both;}
@@ -489,6 +491,7 @@ body.cerrada{overflow:hidden;}
 
 <!-- ══ PORTADA (abre la invitación y arranca la música) ══ -->
 <div id="portada" onclick="abrirInvitacion()">
+  <video class="pt-bg" autoplay muted loop playsinline preload="auto"><source src="https://assets.mixkit.co/videos/51500/51500-720.mp4" type="video/mp4"><source src="Yellow_Simple_IU_UX_Design_App__5_.mp4" type="video/mp4"></video><div class="pt-ov"></div>
   <video src="acuarela_animada.mp4" poster="hero_acuarela.jpg" autoplay muted loop playsinline preload="auto" aria-label="Franco y Romina con sus perras en la playa"></video>
   <div class="pt-names">Franco <span>&amp;</span> Romina</div>
   <div class="pt-date">25 · 05 · 2027 · Punta Cana</div>
