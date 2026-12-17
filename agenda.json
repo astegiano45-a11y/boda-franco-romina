@@ -4,7 +4,7 @@
   "actividades": [
     {
       "id": "salida",
-      "dia": "2027-05-21",
+      "dia": "2027-05-19",
       "hora": "",
       "titulo": "Salida desde Córdoba y Buenos Aires",
       "lugar": "Escala en Bogotá · nos encontramos en la puerta de embarque",
@@ -13,7 +13,7 @@
     },
     {
       "id": "checkin",
-      "dia": "2027-05-21",
+      "dia": "2027-05-19",
       "hora": "",
       "titulo": "Llegada y check-in",
       "lugar": "Grand Palladium Palace",
@@ -62,7 +62,7 @@
     },
     {
       "id": "cena-desp",
-      "dia": "2027-05-29",
+      "dia": "2027-05-27",
       "hora": "20:00",
       "titulo": "Cena de despedida",
       "lugar": "A confirmar",
@@ -72,7 +72,7 @@
     },
     {
       "id": "regreso",
-      "dia": "2027-05-30",
+      "dia": "2027-05-28",
       "hora": "",
       "titulo": "Check-out y regreso vía Bogotá",
       "lugar": "Aeropuerto de Punta Cana (PUJ)",
