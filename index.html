@@ -35,7 +35,7 @@ OneSignalDeferred.push(async function(OneSignal) {
   OneSignal.Notifications.addEventListener('permissionChange', actualizarBotonAvisos);
 });
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --sand:#e8d5c4;--mauve:#b8908a;--rose:#e8c4c0;--pink:#d4a0b0;
@@ -74,6 +74,24 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .poverlay{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,9,0.3) 0%,rgba(13,11,9,0.15) 40%,rgba(13,11,9,0.6) 80%,rgba(13,11,9,0.92) 100%);}
 .pcontent{position:relative;z-index:2;padding:64px 24px 72px;max-width:480px;margin:0 auto;}
 
+
+/* ══ CALENDARIO ══ */
+.cal{position:relative;width:min(360px,90vw);margin:4px auto 26px;color:#f5efe6;font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums;}
+.cal-deco{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none;}
+.cal-month{position:relative;font-family:'Great Vibes',cursive;font-size:clamp(70px,22vw,88px);line-height:1;padding-top:14px;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45);}
+.cal-year{position:relative;text-align:center;letter-spacing:9px;padding-left:9px;font-size:17px;color:var(--gold);margin:26px 0 14px;}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;}
+.cal-head{font-size:16px;letter-spacing:1px;padding-bottom:8px;border-bottom:1.5px solid rgba(255,255,255,.75);margin-bottom:6px;color:rgba(255,255,255,.9);}
+.cal-grid{position:relative;row-gap:6px;}
+.cal-d{position:relative;z-index:1;height:40px;display:flex;align-items:center;justify-content:center;font-size:21px;color:#f5efe6;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.cal-d.trip{background:rgba(212,172,110,.22);}
+.cal-d.trip.s{border-radius:20px 0 0 20px;}.cal-d.trip.e{border-radius:0 20px 20px 0;}.cal-d.trip.s.e{border-radius:20px;}
+.cal-d.sel{color:#fff;font-weight:600;}
+.cal-heart{position:absolute;z-index:2;width:52px;height:54px;pointer-events:none;transition:left .45s cubic-bezier(.3,1.4,.5,1),top .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
+.cal-info{min-height:44px;margin-top:12px;text-align:center;font-size:17px;font-style:italic;color:rgba(255,255,255,.85);}
+.cal-info b{display:block;font-family:'Dancing Script',cursive;font-style:normal;font-size:24px;color:var(--gold);font-weight:600;}
+.cal-legend{margin-top:6px;text-align:center;font-size:14px;font-style:italic;color:rgba(255,255,255,.6);}
+.cal-sw{display:inline-block;width:22px;height:10px;border-radius:5px;background:rgba(212,172,110,.45);vertical-align:middle;}
 /* ══ HERO ══ */
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;}
 #hero .pcontent{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;}
@@ -459,13 +477,28 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 <div id="countdown" class="has-video">
   <video class="sec-video" autoplay muted loop playsinline preload="metadata" src="https://assets.mixkit.co/videos/5223/5223-720.mp4"></video><div class="sec-ov"></div>
   <div class="section-icon-wrap reveal-scale">
-    <img src="icon_anillos.png" alt="" class="section-icon">
+    <img src="icon_anillos.png" alt="" class="section-icon" style="width:140px;height:140px;border-radius:30px;">
   </div>
   <span class="ornament reveal">✿ ✦ ✿</span>
   <span class="section-tag reveal">⏳ faltan...</span>
   <h2 class="section-title reveal delay-1">Nuestra Fecha</h2>
   <div class="section-line reveal delay-2"></div>
-  <img src="calendario_mayo_2027.jpg" alt="Calendario de mayo 2027: viaje del 21 al 30, boda el martes 25" class="reveal delay-2" style="width:min(360px,86vw);height:auto;border-radius:18px;margin:6px auto 26px;display:block;box-shadow:0 12px 40px rgba(0,0,0,.4);">
+  <div class="cal reveal delay-2" id="cal">
+    <svg class="cal-deco" viewBox="0 0 360 150" aria-hidden="true">
+      <defs><linearGradient id="calg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#c9971f"/><stop offset=".45" stop-color="#f3d77a"/><stop offset=".7" stop-color="#d9a838"/><stop offset="1" stop-color="#a8761a"/></linearGradient></defs>
+      <path d="M8 108 C 60 136, 120 136, 172 112 S 262 84, 300 116 C 320 132, 342 124, 338 104 C 334 84, 310 86, 313 104 C 310 86, 286 86, 290 108 C 293 127, 324 134, 344 134" fill="none" stroke="url(#calg)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M300 22 c -4 -14 -24 -14 -22 3 c 2 12 21 21 22 27 c 1 -6 20 -15 22 -27 c 3 -17 -18 -17 -22 -3 z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.4"/>
+      <path d="M328 46 c -2 -7 -12 -7 -11 1.5 c 1 6 10.5 10.5 11 13.5 c .5 -3 10 -7.5 11 -13.5 c 1.5 -8.5 -9 -8.5 -11 -1.5 z" fill="none" stroke="url(#calg)" stroke-width="1.6"/>
+    </svg>
+    <div class="cal-month">Mayo</div>
+    <div class="cal-year">2027</div>
+    <div class="cal-head"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+    <div class="cal-grid" id="cal-grid">
+      <svg class="cal-heart" id="cal-heart" viewBox="-90 -90 180 185" aria-hidden="true"><path d="M0 -34 C -18 -78 -84 -70 -80 -14 C -76 30 -24 52 0 84 C 24 52 76 30 80 -14 C 84 -70 18 -78 0 -34" fill="none" stroke="url(#calg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="cal-info" id="cal-info"></div>
+    <div class="cal-legend"><span class="cal-sw"></span> viaje del 21 al 30 &nbsp;·&nbsp; tocá un día</div>
+  </div>
   <div class="cd-grid reveal delay-2">
     <div class="cd-item"><span class="cd-num" id="cd-d">--</span><span class="cd-label">días</span></div>
     <div class="cd-item"><span class="cd-num" id="cd-h">--</span><span class="cd-label">horas</span></div>
@@ -1047,6 +1080,31 @@ function selOrigen(el){document.querySelectorAll('#chips-origen .chip').forEach(
 function confirmar(quien,e){e.preventDefault();const nombre=document.getElementById('conf-nombre').value.trim(),msg=document.getElementById('conf-msg').value.trim(),dietas=[...document.querySelectorAll('.chips.dieta .chip.selected')].map(c=>c.textContent).join(', ');if(!nombre){alert('Por favor ingresá tu nombre');return;}const at=asistencia==='si'?'✅ SÍ asistiré':asistencia==='no'?'❌ NO podré ir':'(sin confirmar)';const cant=document.getElementById('conf-cant').value.trim();let txt=`🌴 *Boda Franco & Romina · 25 de mayo de 2027*\n\n${at}\n👤 *Nombre:* ${nombre}`;if(cant)txt+=`\n👥 *Viajan:* ${cant}`;if(origen)txt+=`\n✈️ *Sale desde:* ${origen}`;if(dietas)txt+=`\n🍽️ *Dieta:* ${dietas}`;if(msg)txt+=`\n💬 *Mensaje:* ${msg}`;window.open(`https://wa.me/${quien==='franco'?WA_FRANCO:WA_ROMINA}?text=${encodeURIComponent(txt)}`,'_blank');}
 function enviarPlaylist(e){e.preventDefault();const n=document.getElementById('pl-nombre').value.trim(),c=document.getElementById('pl-cancion').value.trim();if(!n||!c){alert('Completá tu nombre y la canción');return;}window.open(`https://wa.me/${WA_FRANCO}?text=${encodeURIComponent('🎵 *Sugerencia · Boda Franco & Romina*\n👤 '+n+'\n🎶 '+c)}`,'_blank');}
 function enviarBuzon(e){e.preventDefault();const n=document.getElementById('bz-nombre').value.trim(),m=document.getElementById('bz-mensaje').value.trim();if(!n||!m){alert('Completá tu nombre y tu mensaje');return;}window.open(`https://wa.me/${WA_ROMINA}?text=${encodeURIComponent('💌 *Buzón de deseos · Boda Franco & Romina*\n👤 '+n+'\n✨ '+m)}`,'_blank');}
+
+/* ══ CALENDARIO INTERACTIVO ══ */
+(function(){
+  const grid=document.getElementById('cal-grid'),heart=document.getElementById('cal-heart'),info=document.getElementById('cal-info');
+  if(!grid)return;
+  const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const plan={21:'¡Nos vamos! ✈️ Salida y check-in',22:'Primer día de playa 🌴',23:'Despedida de solteros 🥂',24:'Noche de bienvenida 🍹',25:'💍 ¡La boda! Ceremonia al atardecer',26:'El día después 🌅 Brunch y playa',27:'Explorando Punta Cana 🚤',28:'Relax 🤿 Snorkel y spa',29:'Despedida del paraíso 🌊',30:'Regreso vía Bogotá 🛫'};
+  const first=6; // 1/5/2027 es sábado
+  for(let i=0;i<first;i++)grid.appendChild(document.createElement('span'));
+  for(let d=1;d<=31;d++){
+    const b=document.createElement('button');b.type='button';b.className='cal-d';b.textContent=d;b.dataset.d=d;
+    const col=(first+d-1)%7;
+    if(d>=21&&d<=30){b.classList.add('trip');if(d===21||col===0)b.classList.add('s');if(d===30||col===6)b.classList.add('e');}
+    b.addEventListener('click',()=>elegir(d));grid.appendChild(b);
+  }
+  function elegir(d){
+    const b=grid.querySelector('[data-d="'+d+'"]');
+    grid.querySelectorAll('.cal-d.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    heart.style.left=(b.offsetLeft+b.offsetWidth/2-26)+'px';heart.style.top=(b.offsetTop+b.offsetHeight/2-24)+'px';
+    const dia=dias[(first+d-1)%7];
+    info.innerHTML='<b>'+dia.charAt(0).toUpperCase()+dia.slice(1)+' '+d+' de mayo</b>'+(plan[d]||(d<21?'Faltan '+(21-d)+' días para el viaje':'Ya de vuelta en casa 🏠'));
+  }
+  elegir(25);
+  window.addEventListener('resize',()=>{const s=grid.querySelector('.cal-d.sel');if(s)elegir(+s.dataset.d);});
+})();
 </script>
 </body>
 </html>
