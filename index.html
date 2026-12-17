@@ -248,6 +248,24 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 .cuota-badge{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
 .cuota-badge.ok{color:#6ab87e;border:1px solid rgba(106,184,126,0.4);background:rgba(106,184,126,0.08);}
 .cuota-badge.pending{color:rgba(255,255,255,0.3);border:1px solid rgba(255,255,255,0.1);}
+
+.pago-info{background:rgba(255,255,255,0.07);border:1px solid rgba(212,172,110,0.25);border-radius:16px;padding:20px;margin-bottom:16px;backdrop-filter:blur(6px);}
+.pi-total{font-family:'Playfair Display',serif;font-size:34px;color:#fff;font-weight:300;line-height:1.1;}
+.pi-total span{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.pi-sub{font-size:12px;color:rgba(255,255,255,.5);margin:4px 0 16px;}
+.pi-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;}
+.pi-step b{display:block;color:#fff;font-weight:400;font-size:13px;}
+.pi-n{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;}
+.mc-sena{margin-top:12px;font-size:12px;color:rgba(255,255,255,.45);}
+.mc-sena.ok{color:#6ab87e;}
+.mc-list{margin:10px 0;}
+.mc-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;color:#fff;}
+.mc-item small{color:rgba(255,255,255,.4);margin-left:8px;}
+.mc-item button{background:none;border:0;color:rgba(255,255,255,.35);font-size:16px;cursor:pointer;}
+.mc-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.mc-add .cuota-input-wrap{flex:1 1 150px;}
+.mc-fecha{flex:0 0 140px;padding-left:10px !important;color-scheme:dark;}
+.mc-nota{font-size:11px;color:rgba(255,255,255,.3);font-style:italic;margin-top:10px;}
 .cuotas-progress{background:rgba(255,255,255,0.06);border:1px solid rgba(212,172,110,0.15);border-radius:12px;padding:16px;margin-bottom:20px;}
 .cp-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:10px;}
 .cp-bar-wrap{height:6px;background:rgba(255,255,255,0.08);border-radius:6px;overflow:hidden;margin-bottom:8px;}
@@ -725,17 +743,28 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <div class="section-icon-wrap reveal-scale"><img src="icon_coco.png" alt="" class="section-icon"></div>
     <span class="ornament reveal">✿ ✦ ✿</span>
     <span class="section-tag reveal">💳 viaje</span>
-    <h2 class="section-title reveal delay-1">Plan de cuotas</h2>
+    <h2 class="section-title reveal delay-1">Cómo se paga</h2>
     <div class="section-line reveal delay-2"></div>
-    <div class="cuotas-progress reveal delay-2">
-      <div class="cp-label">progreso de pago</div>
-      <div class="cp-bar-wrap"><div class="cp-bar-fill" id="progress-bar" style="width:0%"></div></div>
-      <div class="cp-stats"><span>Pagado: <strong id="total-pagado">$0</strong></span><span id="cuotas-ok">0 de 4 cuotas</span></div>
+    <div class="pago-info reveal delay-2">
+      <div class="pi-total"><span>el viaje sale</span>USD 2.000</div>
+      <div class="pi-sub">9 días y 10 noches all inclusive · hotel y vuelos</div>
+      <div class="pi-step"><div class="pi-n">1</div><div><b>Seña de USD 900</b>Con la seña quedan reservados el hotel y los vuelos, y se congela el precio.</div></div>
+      <div class="pi-step"><div class="pi-n">2</div><div><b>El resto, USD 1.100, a tu ritmo</b>Lo pagás como quieras y en las veces que quieras, sin cuotas fijas.</div></div>
+      <div class="pi-step"><div class="pi-n">3</div><div><b>Todo pago antes de viajar</b>El saldo tiene que estar completo antes del viernes 21 de mayo.</div></div>
     </div>
-    <div class="cuota-card reveal delay-2" id="card-0"><div class="cuota-top"><div class="cuota-n">01</div><div class="cuota-info"><div class="cuota-titulo">Reserva inicial</div><div class="cuota-vence">Vto. a confirmar</div></div><div class="cuota-total"><span>total</span>$——</div></div><div class="cuota-controls"><div class="cuota-input-wrap"><input class="cuota-input" id="input-0" type="number" placeholder="Monto pagado" oninput="actualizarCuota(0)"></div><button class="cuota-check-btn" id="btn-0" onclick="togglePagada(0)">✓ Pagada</button><span class="cuota-badge pending" id="badge-0">pendiente</span></div></div>
-    <div class="cuota-card reveal delay-3" id="card-1"><div class="cuota-top"><div class="cuota-n">02</div><div class="cuota-info"><div class="cuota-titulo">Segunda cuota</div><div class="cuota-vence">Vto. a confirmar</div></div><div class="cuota-total"><span>total</span>$——</div></div><div class="cuota-controls"><div class="cuota-input-wrap"><input class="cuota-input" id="input-1" type="number" placeholder="Monto pagado" oninput="actualizarCuota(1)"></div><button class="cuota-check-btn" id="btn-1" onclick="togglePagada(1)">✓ Pagada</button><span class="cuota-badge pending" id="badge-1">pendiente</span></div></div>
-    <div class="cuota-card reveal delay-3" id="card-2"><div class="cuota-top"><div class="cuota-n">03</div><div class="cuota-info"><div class="cuota-titulo">Tercera cuota</div><div class="cuota-vence">Vto. a confirmar</div></div><div class="cuota-total"><span>total</span>$——</div></div><div class="cuota-controls"><div class="cuota-input-wrap"><input class="cuota-input" id="input-2" type="number" placeholder="Monto pagado" oninput="actualizarCuota(2)"></div><button class="cuota-check-btn" id="btn-2" onclick="togglePagada(2)">✓ Pagada</button><span class="cuota-badge pending" id="badge-2">pendiente</span></div></div>
-    <div class="cuota-card reveal delay-4" id="card-3"><div class="cuota-top"><div class="cuota-n">04</div><div class="cuota-info"><div class="cuota-titulo">Saldo final</div><div class="cuota-vence">Vto. a confirmar</div></div><div class="cuota-total"><span>total</span>$——</div></div><div class="cuota-controls"><div class="cuota-input-wrap"><input class="cuota-input" id="input-3" type="number" placeholder="Monto pagado" oninput="actualizarCuota(3)"></div><button class="cuota-check-btn" id="btn-3" onclick="togglePagada(3)">✓ Pagada</button><span class="cuota-badge pending" id="badge-3">pendiente</span></div></div>
+    <div class="cuotas-progress reveal delay-2">
+      <div class="cp-label">mi cuenta</div>
+      <div class="cp-bar-wrap"><div class="cp-bar-fill" id="progress-bar" style="width:0%"></div></div>
+      <div class="cp-stats"><span>Pagado: <strong id="total-pagado">USD 0</strong></span><span id="falta">Faltan USD 2.000</span></div>
+      <div class="mc-sena" id="mc-sena">○ Seña pendiente</div>
+      <div class="mc-list" id="mc-list"></div>
+      <div class="mc-add">
+        <div class="cuota-input-wrap"><input class="cuota-input" id="mc-monto" type="number" inputmode="decimal" placeholder="Monto en USD"></div>
+        <input class="cuota-input mc-fecha" id="mc-fecha" type="date">
+        <button class="cuota-check-btn active" type="button" onclick="agregarPago()">+ Agregar</button>
+      </div>
+      <p class="mc-nota">Es para que lleves tu propia cuenta: se guarda solo en tu celular.</p>
+    </div>
   </div>
 </section>
 
@@ -969,28 +998,24 @@ function openLightbox(src){document.getElementById('lb-img').src=src;document.ge
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
 renderAlbum();
 
-/* ══ CUOTAS ══ */
-const cuotasState=JSON.parse(localStorage.getItem('cuotas_fr')||'[{},{},{},{}]');
-function actualizarCuota(i){cuotasState[i].monto=parseFloat(document.getElementById('input-'+i).value)||0;guardarYrefrescar();}
-function togglePagada(i){cuotasState[i].pagada=!cuotasState[i].pagada;guardarYrefrescar();}
-function guardarYrefrescar(){
-  localStorage.setItem('cuotas_fr',JSON.stringify(cuotasState));
-  let total=0,ok=0;
-  cuotasState.forEach((c,i)=>{
-    const p=!!c.pagada,m=c.monto||0;
-    if(m>0) document.getElementById('input-'+i).value=m;
-    document.getElementById('card-'+i).classList.toggle('pagada',p);
-    document.getElementById('btn-'+i).classList.toggle('active',p);
-    const b=document.getElementById('badge-'+i);
-    if(p){b.className='cuota-badge ok';b.textContent='✓ pagada';ok++;}
-    else{b.className='cuota-badge pending';b.textContent='pendiente';}
-    if(p) total+=m;
-  });
-  document.getElementById('total-pagado').textContent='$'+total.toLocaleString('es-AR');
-  document.getElementById('cuotas-ok').textContent=ok+' de 4 cuotas';
-  document.getElementById('progress-bar').style.width=Math.min(ok/4*100,100)+'%';
+/* ══ MI CUENTA (pagos) ══ */
+const TOTAL_VIAJE=2000,SENA=900;
+let pagos=[];try{pagos=JSON.parse(localStorage.getItem('pagos_fr')||'[]');}catch(e){}
+const usd=n=>'USD '+n.toLocaleString('es-AR');
+function guardarPagos(){try{localStorage.setItem('pagos_fr',JSON.stringify(pagos));}catch(e){}renderPagos();}
+function agregarPago(){const m=parseFloat(document.getElementById('mc-monto').value);if(!(m>0)){alert('Poné el monto que pagaste');return;}
+  pagos.push({m,f:document.getElementById('mc-fecha').value||''});document.getElementById('mc-monto').value='';guardarPagos();}
+function borrarPago(i){pagos.splice(i,1);guardarPagos();}
+function renderPagos(){
+  const tot=pagos.reduce((a,p)=>a+p.m,0);
+  document.getElementById('total-pagado').textContent=usd(tot);
+  document.getElementById('falta').textContent=tot>=TOTAL_VIAJE?'¡Viaje pago! 🎉':'Faltan '+usd(TOTAL_VIAJE-tot);
+  document.getElementById('progress-bar').style.width=Math.min(tot/TOTAL_VIAJE*100,100)+'%';
+  const s=document.getElementById('mc-sena');s.className='mc-sena'+(tot>=SENA?' ok':'');s.textContent=tot>=SENA?'✓ Seña cubierta':'○ Seña pendiente (faltan '+usd(SENA-tot)+')';
+  document.getElementById('mc-list').innerHTML=pagos.map((p,i)=>'<div class="mc-item"><span>'+usd(p.m)+(p.f?'<small>'+p.f.split('-').reverse().join('/')+'</small>':'')+'</span><button type="button" aria-label="Borrar" onclick="borrarPago('+i+')">×</button></div>').join('');
 }
-guardarYrefrescar();
+document.getElementById('mc-fecha').value=new Date().toISOString().slice(0,10);
+renderPagos();
 
 /* ══ MÚSICA ══ */
 /* Para sumar un tema: subí el .mp3 al repo y agregá una línea acá */
