@@ -108,7 +108,7 @@ body{font-family:'Jost',sans-serif;font-weight:300;background:#0d0b09;color:#fff
 /* ══ HERO ══ */
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;}
 #hero .pcontent{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;}
-.hero-art{width:min(340px,82vw);height:auto;border-radius:22px;margin-bottom:22px;box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(212,172,110,.35);animation:fadeUp 1.2s ease both;}
+.hero-art{width:min(340px,82vw);height:auto;aspect-ratio:1;display:block;object-fit:cover;border-radius:22px;margin-bottom:22px;box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(212,172,110,.35);animation:fadeUp 1.2s ease both;}
 .hero-logo{width:190px;height:190px;border-radius:50%;object-fit:contain;margin-bottom:20px;filter:drop-shadow(0 8px 32px rgba(212,172,110,0.5));animation:logoFloat 4s ease-in-out infinite,fadeUp 1.2s ease both;}
 @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-12px) rotate(1deg);}}
 .hero-eyebrow{font-size:10px;font-weight:400;letter-spacing:6px;text-transform:uppercase;color:var(--teal2);margin-bottom:10px;animation:fadeUp 1s .3s ease both;}
@@ -330,7 +330,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 
 #portada{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 40%,#2a2018,#0d0b09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .9s ease,visibility .9s;}
 #portada.fuera{opacity:0;visibility:hidden;}
-#portada img{width:min(300px,74vw);border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.5);animation:fadeUp 1.2s ease both;}
+#portada video{width:min(300px,74vw);border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.5);animation:fadeUp 1.2s ease both;}
 .pt-names{font-family:'Dancing Script',cursive;font-size:clamp(40px,12vw,58px);color:#fff;animation:fadeUp 1s .3s ease both;}
 .pt-names span{color:var(--rose);}
 .pt-date{font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.6);animation:fadeUp 1s .45s ease both;}
@@ -488,7 +488,7 @@ body.cerrada{overflow:hidden;}
 
 <!-- ══ PORTADA (abre la invitación y arranca la música) ══ -->
 <div id="portada" onclick="abrirInvitacion()">
-  <img src="hero_acuarela.jpg" alt="">
+  <video src="acuarela_animada.mp4" poster="hero_acuarela.jpg" autoplay muted loop playsinline preload="auto" aria-label="Franco y Romina con sus perras en la playa"></video>
   <div class="pt-names">Franco <span>&amp;</span> Romina</div>
   <div class="pt-date">25 · 05 · 2027 · Punta Cana</div>
   <button type="button" class="pt-btn">♪ Abrir invitación</button>
@@ -517,7 +517,7 @@ body.cerrada{overflow:hidden;}
   <div class="particles" id="particles"></div>
   <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;">
     <div class="pcontent" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:80px;flex:1;justify-content:flex-end;">
-      <img src="hero_acuarela.jpg" alt="Franco & Romina en la playa" class="hero-art">
+      <video src="acuarela_animada.mp4" poster="hero_acuarela.jpg" autoplay muted loop playsinline preload="auto" aria-label="Franco y Romina con sus perras en la playa" class="hero-art"></video>
       <span class="hero-eyebrow">✦ nos casamos ✦</span>
       <h1 class="hero-names">Franco <span class="amp">&</span> Romina</h1>
       <div class="hero-divider-fancy"><span>💍</span></div>
