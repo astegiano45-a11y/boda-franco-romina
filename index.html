@@ -327,7 +327,25 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
 .f-names{font-family:'Dancing Script',cursive;font-size:28px;color:rgba(255,255,255,0.3);margin-bottom:8px;}
 
 /* ══ MUSIC PLAYER ══ */
+
+#portada{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at 50% 40%,#2a2018,#0d0b09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:opacity .9s ease,visibility .9s;}
+#portada.fuera{opacity:0;visibility:hidden;}
+#portada img{width:min(300px,74vw);border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.5);animation:fadeUp 1.2s ease both;}
+.pt-names{font-family:'Dancing Script',cursive;font-size:clamp(40px,12vw,58px);color:#fff;animation:fadeUp 1s .3s ease both;}
+.pt-names span{color:var(--rose);}
+.pt-date{font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.6);animation:fadeUp 1s .45s ease both;}
+.pt-btn{margin-top:10px;padding:13px 28px;border-radius:30px;border:1px solid var(--gold);background:rgba(212,172,110,.12);color:var(--gold);font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;animation:fadeUp 1s .6s ease both,playGlow 2s 1.6s infinite;}
+body.cerrada{overflow:hidden;}
 #music-player{position:fixed;bottom:20px;right:16px;z-index:999;background:rgba(13,11,9,0.95);border:1px solid rgba(212,172,110,0.3);border-radius:18px;padding:14px 16px;width:230px;box-shadow:0 8px 32px rgba(0,0,0,0.5);backdrop-filter:blur(14px);transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .4s ease;}
+
+.esfera{display:block;}
+.esfera-grande{width:100%;height:230px;margin:-6px 0 6px;}
+.mp-head{display:flex;align-items:center;gap:8px;}
+.mp-head-txt{min-width:0;flex:1;}
+.esfera-chica{width:54px;height:54px;flex:0 0 54px;margin:-4px 0 6px -6px;}
+#mp-yt-wrap{display:none;aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#000;}
+#mp-yt-wrap.on{display:block;}
+#mp-yt-wrap iframe{width:100%;height:100%;display:block;}
 #music-player.hidden{transform:translateY(130%);opacity:0;pointer-events:none;}
 .mp-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:3px;}
 .mp-title{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--gold);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -468,11 +486,20 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
   <img id="lb-img" src="" alt="">
 </div>
 
+<!-- ══ PORTADA (abre la invitación y arranca la música) ══ -->
+<div id="portada" onclick="abrirInvitacion()">
+  <img src="hero_acuarela.jpg" alt="">
+  <div class="pt-names">Franco <span>&amp;</span> Romina</div>
+  <div class="pt-date">25 · 05 · 2027 · Punta Cana</div>
+  <button type="button" class="pt-btn">♪ Abrir invitación</button>
+</div>
 <!-- ══ MUSIC PLAYER ══ -->
 <div id="music-player" class="hidden">
+  <div id="mp-yt-wrap"><div id="mp-yt"></div></div>
+  <div class="mp-head"><canvas class="esfera esfera-chica" aria-hidden="true"></canvas><div class="mp-head-txt">
   <div class="mp-label">♪ reproduciendo</div>
   <div class="mp-title" id="mp-title">Stayin' Alive</div>
-  <div class="mp-artist" id="mp-artist">Gospel Choir</div>
+  <div class="mp-artist" id="mp-artist">Gospel Choir</div></div></div>
   <div class="mp-bar-wrap" id="mp-bar" onclick="seekAudio(event)"><div class="mp-fill" id="mp-fill"></div></div>
   <div class="mp-controls">
     <button class="mp-btn" onclick="prevSong()">⏮</button>
@@ -819,6 +846,7 @@ footer{background:#0d0b09;color:rgba(255,255,255,0.25);text-align:center;padding
     <h2 class="section-title reveal delay-1">Nuestra Playlist</h2>
     <div class="section-line reveal delay-2"></div>
     <div class="reveal delay-2" style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,172,110,0.15);border-radius:14px;padding:18px 16px;margin-bottom:16px;">
+      <canvas class="esfera esfera-grande" aria-hidden="true"></canvas>
       <p style="font-size:9px;color:rgba(255,255,255,0.25);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">tocá para reproducir</p>
       <div id="playlist-display"></div>
     </div>
@@ -1018,18 +1046,19 @@ document.getElementById('mc-fecha').value=new Date().toISOString().slice(0,10);
 renderPagos();
 
 /* ══ MÚSICA ══ */
-/* Para sumar un tema: subí el .mp3 al repo y agregá una línea acá */
+/* Para sumar un tema: un .mp3 subido al repo ({file:...}) o un video de YouTube ({yt:'ID del video'}) */
 const SONGS=[
+  {yt:'9gWIIIr2Asw', title:'Lose Control', artist:'Teddy Swims'},
+  {yt:'VSXT4a2kRHA', title:'The Door', artist:'Teddy Swims'},
   {file:'Stayin__Alive__Gospel___Choir_.mp3', title:"Stayin' Alive", artist:'Gospel Choir'},
   {file:'Stand_By_Me_-_Music_Travel_Love__At_Al_Ain_.mp3', title:'Stand By Me', artist:'Music Travel Love'},
 ];
 (function(){
   const box=document.getElementById('audios'), list=document.getElementById('playlist-display');
   SONGS.forEach((s,i)=>{
-    s.audioId='audio-'+i;
-    const a=document.createElement('audio'); a.id=s.audioId; a.src=s.file; a.preload='none'; box.appendChild(a);
+    if(s.file){s.audioId='audio-'+i;const a=document.createElement('audio');a.id=s.audioId;a.src=s.file;a.preload='none';box.appendChild(a);}
     const t=document.createElement('div'); t.className='pl-track'+(i===0?' active-track':''); t.dataset.idx=i; t.onclick=()=>playSong(i);
-    t.innerHTML=`<span class="pl-num">${String(i+1).padStart(2,'0')}</span><div class="pl-info"><div class="pl-tname"></div><div class="pl-artist"></div></div><span class="pl-note">♪</span>`;
+    t.innerHTML=`<span class="pl-num">${String(i+1).padStart(2,'0')}</span><div class="pl-info"><div class="pl-tname"></div><div class="pl-artist"></div></div><span class="pl-note">${s.yt?'▶':'♪'}</span>`;
     t.querySelector('.pl-tname').textContent=s.title; t.querySelector('.pl-artist').textContent=s.artist;
     list.appendChild(t);
   });
@@ -1037,19 +1066,103 @@ const SONGS=[
   document.getElementById('mp-artist').textContent=SONGS[0].artist;
 })();
 let current=0,isPlaying=false,fillTimer=null;
-function getAudio(i){return document.getElementById(SONGS[i].audioId);}
+/* YouTube */
+let ytPlayer=null,ytReady=false,ytPending=null;
+function loadYT(cb){
+  if(ytReady)return cb();ytPending=cb;
+  if(window._ytLoading)return;window._ytLoading=true;
+  window.onYouTubeIframeAPIReady=()=>{
+    ytPlayer=new YT.Player('mp-yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,modestbranding:1},
+      events:{onReady:()=>{ytReady=true;const c=ytPending;ytPending=null;c&&c();},
+              onStateChange:e=>{if(!SONGS[current].yt)return;
+                if(e.data===1)setPlaying(true);else if(e.data===2)setPlaying(false);else if(e.data===0)nextSong();}}});
+  };
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+}
+function getAudio(i){return SONGS[i].file?document.getElementById(SONGS[i].audioId):null;}
+function setPlaying(p){isPlaying=p;const b=document.getElementById('mp-play');b.textContent=p?'⏸':'▶';b.classList.toggle('is-playing',p);if(p)startFill();else clearInterval(fillTimer);}
+function stopCurrent(){const s=SONGS[current];if(s.file){const a=getAudio(current);a.pause();a.currentTime=0;}else if(ytReady){ytPlayer.pauseVideo();}}
 function buildDots(){const c=document.getElementById('mp-dots');c.innerHTML='';SONGS.forEach((_,i)=>{const d=document.createElement('span');d.className='mp-dot'+(i===current?' active':'');d.onclick=()=>playSong(i);c.appendChild(d);});}
 buildDots();
 document.getElementById('mp-toggle-btn').classList.add('show');
-function updateUI(){document.getElementById('mp-title').textContent=SONGS[current].title;document.getElementById('mp-artist').textContent=SONGS[current].artist;document.getElementById('mp-fill').style.width='0%';document.querySelectorAll('.mp-dot').forEach((d,i)=>d.classList.toggle('active',i===current));document.querySelectorAll('.pl-track').forEach((t,i)=>t.classList.toggle('active-track',i===current));}
-function startFill(){clearInterval(fillTimer);fillTimer=setInterval(()=>{const a=getAudio(current);if(a.duration)document.getElementById('mp-fill').style.width=(a.currentTime/a.duration*100)+'%';},500);}
-function playSong(idx){if(!playerVisible){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');}getAudio(current).pause();getAudio(current).currentTime=0;current=idx;updateUI();const a=getAudio(current);a.play().then(()=>{isPlaying=true;document.getElementById('mp-play').textContent='⏸';document.getElementById('mp-play').classList.add('is-playing');startFill();}).catch(()=>{});a.onended=()=>playSong((current+1)%SONGS.length);}
-function togglePlay(){const a=getAudio(current);if(isPlaying){a.pause();isPlaying=false;document.getElementById('mp-play').textContent='▶';document.getElementById('mp-play').classList.remove('is-playing');clearInterval(fillTimer);}else{a.play().then(()=>{isPlaying=true;document.getElementById('mp-play').textContent='⏸';document.getElementById('mp-play').classList.add('is-playing');startFill();}).catch(()=>{});}}
+function updateUI(){const s=SONGS[current];document.getElementById('mp-title').textContent=s.title;document.getElementById('mp-artist').textContent=s.artist;document.getElementById('mp-fill').style.width='0%';
+  document.getElementById('mp-yt-wrap').classList.toggle('on',!!s.yt);
+  document.querySelectorAll('.mp-dot').forEach((d,i)=>d.classList.toggle('active',i===current));document.querySelectorAll('.pl-track').forEach((t,i)=>t.classList.toggle('active-track',i===current));}
+function progreso(){const s=SONGS[current];if(s.file){const a=getAudio(current);return a.duration?a.currentTime/a.duration:0;}if(ytReady&&ytPlayer.getDuration){const d=ytPlayer.getDuration();return d?ytPlayer.getCurrentTime()/d:0;}return 0;}
+function startFill(){clearInterval(fillTimer);fillTimer=setInterval(()=>{document.getElementById('mp-fill').style.width=(progreso()*100)+'%';},500);}
+function playSong(idx){
+  if(!playerVisible){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');}
+  stopCurrent();current=idx;updateUI();const s=SONGS[current];
+  if(s.file){conectarVisualizador(getAudio(current));const a=getAudio(current);a.play().then(()=>setPlaying(true)).catch(()=>{});a.onended=()=>nextSong();}
+  else{setPlaying(false);loadYT(()=>{ytPlayer.loadVideoById(s.yt);});}
+}
+function togglePlay(){const s=SONGS[current];
+  if(s.yt){if(!ytReady||!isPlaying){if(ytReady&&ytPlayer.getVideoData&&ytPlayer.getVideoData().video_id===s.yt)ytPlayer.playVideo();else playSong(current);}else ytPlayer.pauseVideo();return;}
+  const a=getAudio(current);if(isPlaying){a.pause();setPlaying(false);}else{conectarVisualizador(a);a.play().then(()=>setPlaying(true)).catch(()=>{});}}
 function nextSong(){playSong((current+1)%SONGS.length);}
 function prevSong(){playSong((current-1+SONGS.length)%SONGS.length);}
-function seekAudio(e){const a=getAudio(current);if(!a.duration)return;const r=document.getElementById('mp-bar').getBoundingClientRect();a.currentTime=((e.clientX-r.left)/r.width)*a.duration;}
+function seekAudio(e){const r=document.getElementById('mp-bar').getBoundingClientRect(),p=(e.clientX-r.left)/r.width,s=SONGS[current];
+  if(s.file){const a=getAudio(current);if(a.duration)a.currentTime=p*a.duration;}else if(ytReady){ytPlayer.seekTo(p*ytPlayer.getDuration(),true);}}
+
+/* ══ ESFERA DE SONIDO ══ */
+let actx=null,analyser=null,fdata=null;const conectados=new WeakSet();
+function conectarVisualizador(a){
+  try{
+    if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();analyser=actx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.8;analyser.connect(actx.destination);fdata=new Uint8Array(analyser.frequencyBinCount);}
+    if(actx.state==='suspended')actx.resume();
+    if(!conectados.has(a)){actx.createMediaElementSource(a).connect(analyser);conectados.add(a);}
+  }catch(e){}
+}
+(function(){
+  const canvases=[...document.querySelectorAll('canvas.esfera')];if(!canvases.length)return;
+  const N=1100,pts=[],ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=ga*i;pts.push([Math.cos(th)*r,y,Math.sin(th)*r]);}
+  const cols=[[240,150,205],[130,150,255],[110,210,215]];
+  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  let amp=0,bass=0,t=0;
+  function nivel(){
+    const s=SONGS[current];
+    if(isPlaying&&s.file&&analyser){analyser.getByteFrequencyData(fdata);let a=0,b=0;for(let i=0;i<fdata.length;i++){a+=fdata[i];if(i<12)b+=fdata[i];}return[a/fdata.length/255,b/12/255];}
+    if(isPlaying)return[.35+.18*Math.sin(t*5.1)*Math.sin(t*1.7),.45+.3*Math.abs(Math.sin(t*3.9))];
+    return[.04,.04];
+  }
+  function draw(c){
+    const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+    if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr;}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.globalCompositeOperation='lighter';
+    const R=Math.min(w,h)*.33,cx=w/2,cy=h/2,ry=t*.25,rx=.35+Math.sin(t*.2)*.15;
+    const cr=Math.cos(ry),sr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+    for(const p of pts){
+      const wv=Math.sin(p[0]*5+t*2.2)*Math.cos(p[1]*4-t*1.6)+Math.sin(p[2]*6+t*1.3)*.6;
+      const k=1+wv*(.04+amp*.22)+bass*.12;
+      let X=p[0]*k,Y=p[1]*k,Z=p[2]*k;
+      const X1=X*cr-Z*sr,Z1=X*sr+Z*cr,Y1=Y*cxr-Z1*sxr,Z2=Y*sxr+Z1*cxr;
+      const pr=2.6/(2.6+Z2),px=cx+X1*R*pr,py=cy+Y1*R*pr;
+      const depth=(1-Z2)/2,ty=(p[1]+1)/2;
+      const col=ty<.5?mix(cols[0],cols[1],ty*2):mix(cols[1],cols[2],(ty-.5)*2);
+      x.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${.25+depth*.75})`;
+      const sz=(.8+depth*1.7)*(R/80);
+      x.fillRect(px-sz/2,py-sz/2,sz,sz);
+    }
+  }
+  function loop(){t+=.016;const [a,b]=nivel();amp+=(a-amp)*.15;bass+=(b-bass)*.2;
+    canvases.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&c.offsetParent)draw(c);});
+    requestAnimationFrame(loop);}
+  loop();
+})();
 let playerVisible=false;
 function togglePlayerUI(){playerVisible=!playerVisible;document.getElementById('music-player').classList.toggle('hidden',!playerVisible);}
+
+/* ══ PORTADA ══ */
+document.body.classList.add('cerrada');
+loadYT(()=>{if(SONGS[current].yt)ytPlayer.cueVideoById(SONGS[current].yt);});
+function abrirInvitacion(){
+  const p=document.getElementById('portada');if(p.classList.contains('fuera'))return;
+  p.classList.add('fuera');document.body.classList.remove('cerrada');
+  const s=SONGS[0];
+  if(s.yt&&ytReady){playerVisible=true;document.getElementById('music-player').classList.remove('hidden');current=0;updateUI();ytPlayer.playVideo();}
+  else playSong(0);
+}
 
 /* ══ COUNTDOWN ══ */
 const BODA=new Date('2027-05-25T17:00:00-04:00'); // Punta Cana (UTC-4) · hora a confirmar
